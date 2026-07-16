@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Maglarian Trust School</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #1B3A2D;
+  --navy2:   #244D3C;
+  --green:   #2E7D52;
+  --green2:  #3A9E68;
+  --cream:   #F8F4EC;
+  --cream2:  #EDE8DC;
+  --gold:    #C9A84C;
+  --text:    #1A2A22;
+  --muted:   #6B7B72;
+  --card:    #FFFFFF;
+  --border:  #D8E4DC;
+  --shadow:  rgba(27,58,45,0.12);
+  --red:     #C0392B;
+  --amber:   #B8860B;
+  --blue:    #2C5F8A;
+  --bg:      #F0EDE4;
+}
+[data-theme="dark"] {
+  --navy:    #0D2218;
+  --navy2:   #152E20;
+  --green:   #2E7D52;
+  --green2:  #3A9E68;
+  --cream:   #1E2E26;
+  --cream2:  #253523;
+  --gold:    #C9A84C;
+  --text:    #E8F0EC;
+  --muted:   #8FA898;
+  --card:    #1A2A22;
+  --border:  #2A3E32;
+  --shadow:  rgba(0,0,0,0.35);
+  --red:     #E74C3C;
+  --amber:   #D9A441;
+  --blue:    #5B9BD5;
+  --bg:      #111E17;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 18px;
+}
+.sidebar-logo {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.sidebar-logo span {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+.sidebar-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  line-height: 1.2;
+}
+.admin-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-top: 4px;
+}
+.nav-section-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  padding: 14px 10px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: rgba(255,255,255,0.72);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.nav-item.active {
+  background: rgba(58,158,104,0.22);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+.nav-icon { width: 18px; text-align: center; font-size: 0.95rem; }
+.nav-count {
+  margin-left: auto;
+  font-size: 0.64rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.12);
+  padding: 1px 7px;
+  border-radius: 20px;
+}
+.main {
+  padding: 28px 36px 60px;
+  max-width: 1280px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.greeting-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.greeting-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  position: relative;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.icon-btn .dot {
+  position: absolute; top: 6px; right: 7px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 1.5px solid var(--card);
+}
+.avatar-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 30px;
+  padding: 5px 14px 5px 5px;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.avatar-circle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--navy));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.avatar-name { font-size: 0.78rem; font-weight: 600; }
+.avatar-role { font-size: 0.68rem; color: var(--muted); }
+.quick-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.qa-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.qa-btn.primary {
+  background: linear-gradient(135deg, var(--green) 0%, var(--navy) 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.stat-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.stat-icon.green { background: rgba(46,125,82,0.12); }
+.stat-icon.gold  { background: rgba(201,168,76,0.16); }
+.stat-icon.red   { background: rgba(192,57,43,0.12); }
+.stat-icon.blue  { background: rgba(44,95,138,0.12); }
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.stat-trend {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+.stat-trend.up { background: rgba(46,125,82,0.14); color: var(--green); }
+.stat-trend.warn { background: rgba(184,134,11,0.14); color: var(--amber); }
+.stat-trend.down { background: rgba(192,57,43,0.14); color: var(--red); }
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 8px var(--shadow);
+  margin-bottom: 20px;
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.panel-link {
+  font-size: 0.76rem;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+th {
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 10px 10px;
+  border-bottom: 1.5px solid var(--border);
+}
+td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+.row-name { font-weight: 600; }
+.row-sub { font-size: 0.7rem; color: var(--muted); }
+.status-pill {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.status-paid    { background: rgba(46,125,82,0.12); color: var(--green); }
+.status-partial { background: rgba(184,134,11,0.14); color: var(--amber); }
+.status-overdue { background: rgba(192,57,43,0.12); color: var(--red); }
+.status-pending { background: rgba(184,134,11,0.14); color: var(--amber); }
+.mini-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(46,125,82,0.12);
+  color: var(--green);
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  margin-right: 9px;
+  vertical-align: middle;
+}
+.name-cell { display: flex; align-items: center; }
+.notice-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.notice-item:last-child { border-bottom: none; }
+.notice-tag {
+  display: inline-block;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+.tag-fees   { background: rgba(192,57,43,0.12); color: var(--red); }
+.tag-event  { background: rgba(201,168,76,0.18); color: var(--amber); }
+.tag-academic { background: rgba(46,125,82,0.12); color: var(--green); }
+.notice-title { font-size: 0.84rem; font-weight: 600; margin-bottom: 3px; }
+.notice-date { font-size: 0.7rem; color: var(--muted); }
+.bar-row { margin-bottom: 14px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+.bar-label span:first-child { font-weight: 600; }
+.bar-label span:last-child { color: var(--muted); }
+.bar-track {
+  height: 8px;
+  border-radius: 20px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--green), var(--green2));
+}
+.theme-btn {
+  position: fixed;
+  top: 16px; right: 16px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: none;
+  align-items: center; justify-content: center;
+  font-size: 1rem;
+  z-index: 999;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-box {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 520px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+.modal-box label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+.modal-box input, .modal-box select, .modal-box textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+}
+.modal-box textarea { resize: vertical; min-height: 60px; }
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+.modal-actions button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modal-actions .btn-save {
+  background: var(--green);
+  color: #fff;
+}
+.modal-actions .btn-cancel {
+  background: var(--border);
+  color: var(--text);
+}
+.modal-actions .btn-danger {
+  background: var(--red);
+  color: #fff;
+}
+.action-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0 2px;
+}
+.action-btn.edit {
+  background: rgba(44,95,138,0.12);
+  color: var(--blue);
+}
+.action-btn.delete {
+  background: rgba(192,57,43,0.12);
+  color: var(--red);
+}
+.action-btn.view {
+  background: rgba(46,125,82,0.12);
+  color: var(--green);
+}
+@media (max-width: 980px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .content-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: relative; height: auto; flex-direction: row;
+    align-items: center; overflow-x: auto; padding: 14px 16px; gap: 8px;
+  }
+  .sidebar-brand { display: none; }
+  .nav-section-label { display: none; }
+  .nav-item { flex-direction: column; gap: 4px; font-size: 0.62rem; padding: 8px 10px; white-space: nowrap; }
+  .nav-count { display: none; }
+  .sidebar-footer { margin-top: 0; padding-top: 0; border-top: none; }
+  .main { padding: 20px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<button class="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo"><span>MTS</span></div>
+      <div>
+        <div class="sidebar-brand-text">Maglarian<br>Trust School</div>
+        <div class="admin-badge">ADMIN</div>
+      </div>
+    </div>
+
+    <div class="nav-section-label">Overview</div>
+    <button class="nav-item active" data-section="dashboard"><span class="nav-icon">🏠</span> Dashboard</button>
+    <button class="nav-item" data-section="students"><span class="nav-icon">🎓</span> Students <span class="nav-count" id="navStudentCount">0</span></button>
+    <button class="nav-item" data-section="staff"><span class="nav-icon">👩‍🏫</span> Staff <span class="nav-count" id="navStaffCount">0</span></button>
+    <button class="nav-item" data-section="classes"><span class="nav-icon">🏫</span> Classes <span class="nav-count" id="navClassCount">0</span></button>
+
+    <div class="nav-section-label">Operations</div>
+    <button class="nav-item" data-section="fees"><span class="nav-icon">💰</span> Fees & Payments <span class="nav-count" id="navFeeCount">0</span></button>
+    <button class="nav-item" data-section="applications"><span class="nav-icon">📋</span> Applications <span class="nav-count" id="navAppCount">0</span></button>
+    <button class="nav-item" data-section="timetable"><span class="nav-icon">🗓️</span> Timetable</button>
+    <button class="nav-item" data-section="notices"><span class="nav-icon">📢</span> Notices <span class="nav-count" id="navNoticeCount">0</span></button>
+    <button class="nav-item" data-section="reports"><span class="nav-icon">📊</span> Reports</button>
+
+    <div class="nav-section-label">System</div>
+    <button class="nav-item" data-section="settings"><span class="nav-icon">⚙️</span> Settings</button>
+    <button class="nav-item" onclick="toggleTheme()"><span class="nav-icon">🌙</span> Dark mode</button>
+
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="doLogout()"><span class="nav-icon">↩️</span> Sign out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="greeting-eyebrow" id="greetingEyebrow">Welcome back</div>
+        <div class="greeting-title" id="greetingTitle">Hello, Admin 👋</div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" title="Notifications">🔔<span class="dot"></span></button>
+        <div class="avatar-chip">
+          <div class="avatar-circle" id="avatarInitials">AD</div>
+          <div>
+            <div class="avatar-name" id="avatarName">Administrator</div>
+            <div class="avatar-role">System Admin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD SECTION ── -->
+    <div id="section-dashboard">
+      <div class="quick-actions">
+        <button class="qa-btn primary" onclick="openAddStudentModal()">➕ Add student</button>
+        <button class="qa-btn" onclick="openAddStaffModal()">➕ Add staff</button>
+        <button class="qa-btn" onclick="openAddClassModal()">➕ Add class</button>
+        <button class="qa-btn" onclick="openAddNoticeModal()">📢 Post notice</button>
+        <button class="qa-btn" onclick="recordPayment()">💰 Record payment</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon green">🎓</div><span class="stat-trend up" id="studentTrend">+0</span></div>
+          <div class="stat-value" id="statStudents">0</div>
+          <div class="stat-label">Enrolled students</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon blue">👩‍🏫</div><span class="stat-trend up" id="staffTrend">Full</span></div>
+          <div class="stat-value" id="statStaff">0</div>
+          <div class="stat-label">Teaching staff</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon gold">💰</div><span class="stat-trend warn" id="feeTrend">0% collected</span></div>
+          <div class="stat-value" id="statFees">K0</div>
+          <div class="stat-label">Fees collected this term</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon red">⚠️</div><span class="stat-trend down" id="overdueTrend">Action needed</span></div>
+          <div class="stat-value" id="statOverdue">0</div>
+          <div class="stat-label">Accounts with overdue fees</div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Recent Fee Activity</div><span class="panel-link" onclick="navigateTo('fees')">View all →</span></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Student</th><th>Grade</th><th>Balance</th><th>Status</th></tr></thead>
+              <tbody id="feeTableBody"></tbody></table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Enrollment by Grade</div><span class="panel-link" onclick="navigateTo('students')">View all →</span></div>
+            <div id="gradeBars">
+              <div class="bar-row"><div class="bar-label"><span>Grade 8</span><span id="g8count">0 students</span></div><div class="bar-track"><div class="bar-fill" id="g8bar" style="width:0%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Grade 9</span><span id="g9count">0 students</span></div><div class="bar-track"><div class="bar-fill" id="g9bar" style="width:0%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Grade 10</span><span id="g10count">0 students</span></div><div class="bar-track"><div class="bar-fill" id="g10bar" style="width:0%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Grade 11</span><span id="g11count">0 students</span></div><div class="bar-track"><div class="bar-fill" id="g11bar" style="width:0%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span>Grade 12</span><span id="g12count">0 students</span></div><div class="bar-track"><div class="bar-fill" id="g12bar" style="width:0%"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Staff Present Today</div><span class="panel-link" onclick="navigateTo('staff')">View all →</span></div>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div style="width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--green) 0% 92%, var(--border) 92% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <div style="width:48px;height:48px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:var(--green);">92%</div>
+              </div>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;" id="staffPresent">0 / 0</div>
+                <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">Staff on duty</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Recent Notices</div><span class="panel-link" onclick="navigateTo('notices')">Manage →</span></div>
+            <div id="noticeList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ── STUDENTS SECTION ── -->
+    <div id="section-students" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🎓 All Students</div>
+          <button class="qa-btn primary" onclick="openAddStudentModal()" style="padding:6px 14px;font-size:0.8rem;">➕ Add Student</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Grade</th><th>Student Number</th><th>Balance</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STAFF SECTION ── -->
+    <div id="section-staff" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">👩‍🏫 All Staff</div>
+          <button class="qa-btn primary" onclick="openAddStaffModal()" style="padding:6px 14px;font-size:0.8rem;">➕ Add Staff</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Role</th><th>Department</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="staffTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CLASSES SECTION ── -->
+    <div id="section-classes" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🏫 All Classes</div>
+          <button class="qa-btn primary" onclick="openAddClassModal()" style="padding:6px 14px;font-size:0.8rem;">➕ Add Class</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Class Name</th><th>Teacher</th><th>Students</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="classesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEES SECTION ── -->
+    <div id="section-fees" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">💰 All Fee Records</div>
+          <button class="qa-btn primary" onclick="openAddFeeModal()" style="padding:6px 14px;font-size:0.8rem;">➕ Add Fee</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Student</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="feesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── APPLICATIONS SECTION ── -->
+    <div id="section-applications" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📋 Student Applications</div>
+          <span class="nav-count" style="background:var(--green);color:#fff;padding:4px 12px;border-radius:20px;" id="appCount">0</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Student</th><th>Type</th><th>Grade</th><th>Parent/Guardian</th><th>Phone</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="applicationsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+       <!-- ── TIMETABLE SECTION ── -->
+    <div id="section-timetable" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🗓️ School Timetable</div>
+          <button class="qa-btn primary" onclick="openAddTimetableModal()" style="padding:6px 14px;font-size:0.8rem;">➕ Add Schedule</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Day</th><th>Time</th><th>Subject</th><th>Class</th><th>Teacher</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="timetableTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NOTICES SECTION ── -->
+    <div id="section-notices" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📢 All Notices</div>
+          <button class="qa-btn primary" onclick="openAddNoticeModal()" style="padding:6px 14px;font-size:0.8rem;">➕ Post Notice</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Title</th><th>Category</th><th>Content</th><th>Date</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="noticesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── REPORTS SECTION ── -->
+    <div id="section-reports" style="display:none;">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📊 School Reports</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div style="background:var(--bg);padding:20px;border-radius:12px;">
+            <h4 style="margin-bottom:12px;">📈 Student Statistics</h4>
+            <div id="reportStudents"></div>
+          </div>
+          <div style="background:var(--bg);padding:20px;border-radius:12px;">
+            <h4 style="margin-bottom:12px;">💰 Fee Summary</h4>
+            <div id="reportFees"></div>
+          </div>
+          <div style="background:var(--bg);padding:20px;border-radius:12px;">
+            <h4 style="margin-bottom:12px;">👩‍🏫 Staff Overview</h4>
+            <div id="reportStaff"></div>
+          </div>
+          <div style="background:var(--bg);padding:20px;border-radius:12px;">
+            <h4 style="margin-bottom:12px;">📋 Applications</h4>
+            <div id="reportApplications"></div>
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="qa-btn primary" onclick="exportReport()">📥 Export Report (CSV)</button>
+          <button class="qa-btn" onclick="printReport()">🖨️ Print Report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS SECTION ── -->
+    <div id="section-settings" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">⚙️ Settings</div></div>
+        <div style="display:grid;gap:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:8px;">
+            <span><strong>School Name</strong></span>
+            <span>Maglarian Trust School</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:8px;">
+            <span><strong>School Motto</strong></span>
+            <span>"Knowledge, Discipline and Excellence"</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:8px;">
+            <span><strong>Current Term</strong></span>
+            <span>Term 2, 2026</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:8px;">
+            <span><strong>Total Students</strong></span>
+            <span id="settingsTotalStudents">0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:8px;">
+            <span><strong>Total Staff</strong></span>
+            <span id="settingsTotalStaff">0</span>
+          </div>
+          <button class="qa-btn primary" onclick="resetAllData()" style="margin-top:10px;background:var(--red);color:#fff;">⚠️ Reset All Data</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ── MODAL for Add/Edit Student ── -->
+<div class="modal-overlay" id="studentModal">
+  <div class="modal-box">
+    <h3 id="studentModalTitle">Add Student</h3>
+    <input type="hidden" id="editStudentId">
+    <label>Full Name</label>
+    <input type="text" id="modalStudentName" placeholder="e.g. Chanda Mulenga">
+    <label>Grade</label>
+    <select id="modalStudentGrade">
+      <option value="8">Grade 8</option>
+      <option value="9">Grade 9</option>
+      <option value="10" selected>Grade 10</option>
+      <option value="11">Grade 11</option>
+      <option value="12">Grade 12</option>
+    </select>
+    <label>Current Balance (K)</label>
+    <input type="number" id="modalStudentBalance" value="0" min="0">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('studentModal')">Cancel</button>
+      <button class="btn-save" onclick="saveStudent()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL for Add/Edit Staff ── -->
+<div class="modal-overlay" id="staffModal">
+  <div class="modal-box">
+    <h3 id="staffModalTitle">Add Staff</h3>
+    <input type="hidden" id="editStaffId">
+    <label>Full Name</label>
+    <input type="text" id="modalStaffName" placeholder="e.g. Mrs. Zulu">
+    <label>Role</label>
+    <select id="modalStaffRole">
+      <option value="Teacher">Teacher</option>
+      <option value="Admin">Admin</option>
+      <option value="Support">Support</option>
+      <option value="Principal">Principal</option>
+    </select>
+    <label>Department</label>
+    <input type="text" id="modalStaffDept" placeholder="e.g. Mathematics">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('staffModal')">Cancel</button>
+      <button class="btn-save" onclick="saveStaff()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL for Add/Edit Class ── -->
+<div class="modal-overlay" id="classModal">
+  <div class="modal-box">
+    <h3 id="classModalTitle">Add Class</h3>
+    <input type="hidden" id="editClassId">
+    <label>Class Name</label>
+    <input type="text" id="modalClassName" placeholder="e.g. Grade 10A">
+    <label>Grade Level</label>
+    <select id="modalClassGrade">
+      <option value="8">Grade 8</option>
+      <option value="9">Grade 9</option>
+      <option value="10" selected>Grade 10</option>
+      <option value="11">Grade 11</option>
+      <option value="12">Grade 12</option>
+    </select>
+    <label>Assigned Teacher</label>
+    <select id="modalClassTeacher">
+      <option value="">— Select Teacher —</option>
+    </select>
+    <label>Room</label>
+    <input type="text" id="modalClassRoom" placeholder="e.g. Room 4">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('classModal')">Cancel</button>
+      <button class="btn-save" onclick="saveClass()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL for View Class Roster ── -->
+<div class="modal-overlay" id="rosterModal">
+  <div class="modal-box" style="max-width:600px;">
+    <h3 id="rosterTitle">Class Roster</h3>
+    <div id="rosterContent"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('rosterModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL for Add/Edit Fee ── -->
+<div class="modal-overlay" id="feeModal">
+  <div class="modal-box">
+    <h3 id="feeModalTitle">Add Fee Record</h3>
+    <input type="hidden" id="editFeeId">
+    <label>Student</label>
+    <select id="modalFeeStudent">
+      <option value="">— Select Student —</option>
+    </select>
+    <label>Amount (K)</label>
+    <input type="number" id="modalFeeAmount" value="0" min="0">
+    <label>Status</label>
+    <select id="modalFeeStatus">
+      <option value="Paid">Paid</option>
+      <option value="Partial">Partial</option>
+      <option value="Overdue">Overdue</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('feeModal')">Cancel</button>
+      <button class="btn-save" onclick="saveFee()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL for Add/Edit Timetable ── -->
+<div class="modal-overlay" id="timetableModal">
+  <div class="modal-box">
+    <h3 id="timetableModalTitle">Add Schedule</h3>
+    <input type="hidden" id="editTimetableId">
+    <label>Day</label>
+    <select id="modalTtDay">
+      <option value="Monday">Monday</option>
+      <option value="Tuesday">Tuesday</option>
+      <option value="Wednesday">Wednesday</option>
+      <option value="Thursday">Thursday</option>
+      <option value="Friday">Friday</option>
+    </select>
+    <label>Time</label>
+    <input type="text" id="modalTtTime" placeholder="e.g. 08:00 - 09:00">
+    <label>Subject</label>
+    <input type="text" id="modalTtSubject" placeholder="e.g. Mathematics">
+    <label>Class</label>
+    <select id="modalTtClass">
+      <option value="">— Select Class —</option>
+    </select>
+    <label>Teacher</label>
+    <select id="modalTtTeacher">
+      <option value="">— Select Teacher —</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('timetableModal')">Cancel</button>
+      <button class="btn-save" onclick="saveTimetable()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL for Add/Edit Notice ── -->
+<div class="modal-overlay" id="noticeModal">
+  <div class="modal-box">
+    <h3 id="noticeModalTitle">Post Notice</h3>
+    <input type="hidden" id="editNoticeId">
+    <label>Title</label>
+    <input type="text" id="modalNoticeTitle" placeholder="e.g. Term 2 Fees Due">
+    <label>Category</label>
+    <select id="modalNoticeTag">
+      <option value="Fees">Fees</option>
+      <option value="Event">Event</option>
+      <option value="Academic">Academic</option>
+      <option value="General">General</option>
+    </select>
+    <label>Content</label>
+    <textarea id="modalNoticeContent" placeholder="Write notice details here..." rows="4"></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('noticeModal')">Cancel</button>
+      <button class="btn-save" onclick="saveNotice()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SESSION ──
+function initSession() {
+  let role = null, user = null;
+  try {
+    role = localStorage.getItem('mts-role');
+    user = localStorage.getItem('mts-user');
+  } catch (err) { console.error(err); }
+  if (!user) user = 'Admin';
+  document.getElementById('greetingTitle').textContent = 'Hello, ' + user + ' 👋';
+  document.getElementById('avatarName').textContent = user;
+  const initials = user.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'AD';
+  document.getElementById('avatarInitials').textContent = initials;
+  const hour = new Date().getHours();
+  document.getElementById('greetingEyebrow').textContent =
+    hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+}
+initSession();
+
+// ── THEME ──
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  try { localStorage.setItem('mts-theme', isDark ? 'light' : 'dark'); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem('mts-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+} catch(e) {}
+
+// ── DATA HELPERS ──
+function getStudents() {
+  return JSON.parse(localStorage.getItem('mts_students') || '[]');
+}
+function saveStudents(list) {
+  localStorage.setItem('mts_students', JSON.stringify(list));
+}
+function getStaff() {
+  return JSON.parse(localStorage.getItem('mts_staff') || '[]');
+}
+function saveStaffList(list) {
+  localStorage.setItem('mts_staff', JSON.stringify(list));
+}
+function getClasses() {
+  return JSON.parse(localStorage.getItem('mts_classes') || '[]');
+}
+function saveClasses(list) {
+  localStorage.setItem('mts_classes', JSON.stringify(list));
+}
+function getFees() {
+  return JSON.parse(localStorage.getItem('mts_fees') || '[]');
+}
+function saveFees(list) {
+  localStorage.setItem('mts_fees', JSON.stringify(list));
+}
+function getNotices() {
+  return JSON.parse(localStorage.getItem('mts_notices') || '[]');
+}
+function saveNotices(list) {
+  localStorage.setItem('mts_notices', JSON.stringify(list));
+}
+function getApplications() {
+  return JSON.parse(localStorage.getItem('mts_applications') || '[]');
+}
+function saveApplications(list) {
+  localStorage.setItem('mts_applications', JSON.stringify(list));
+}
+function getTimetable() {
+  return JSON.parse(localStorage.getItem('mts_timetable') || '[]');
+}
+function saveTimetable(list) {
+  localStorage.setItem('mts_timetable', JSON.stringify(list));
+}
+
+// ── SEED DEMO DATA ──
+function seedDemoData() {
+  let students = getStudents();
+  if (students.length === 0) {
+    const demo = [
+      { id: 1, name: 'Chanda Mulenga', grade: '10', number: 'MTS/2024/014', balance: 0 },
+      { id: 2, name: 'Bertha Chiyena', grade: '11', number: 'MTS/2024/027', balance: 850 },
+      { id: 3, name: 'David Kaunda', grade: '9', number: 'MTS/2024/002', balance: 1850 },
+      { id: 4, name: 'Monde Tembo', grade: '12', number: 'MTS/2024/041', balance: 0 },
+      { id: 5, name: 'Lweendo Phiri', grade: '10', number: 'MTS/2024/033', balance: 2400 }
+    ];
+    saveStudents(demo);
+  }
+  let staff = getStaff();
+  if (staff.length === 0) {
+    saveStaffList([
+      { id: 1, name: 'Mrs. Zulu', role: 'Teacher', department: 'History' },
+      { id: 2, name: 'Mr. Banda', role: 'Teacher', department: 'Mathematics' },
+      { id: 3, name: 'Mrs. Phiri', role: 'Teacher', department: 'English' },
+      { id: 4, name: 'Mr. Mwansa', role: 'Teacher', department: 'Biology' }
+    ]);
+  }
+  let classes = getClasses();
+  if (classes.length === 0) {
+    saveClasses([
+      { id: 1, name: 'Grade 10A', grade: '10', teacherId: 2, teacherName: 'Mr. Banda', room: 'Room 4' },
+      { id: 2, name: 'Grade 11A', grade: '11', teacherId: 1, teacherName: 'Mrs. Zulu', room: 'Room 2' },
+      { id: 3, name: 'Grade 9A', grade: '9', teacherId: 3, teacherName: 'Mrs. Phiri', room: 'Room 1' },
+      { id: 4, name: 'Grade 12A', grade: '12', teacherId: 4, teacherName: 'Mr. Mwansa', room: 'Lab 1' }
+    ]);
+  }
+  let fees = getFees();
+  if (fees.length === 0) {
+    const studentsList = getStudents();
+    saveFees(studentsList.map((s, i) => ({
+      id: i + 1,
+      student: s.name,
+      amount: s.balance,
+      status: s.balance === 0 ? 'Paid' : (s.balance < 1000 ? 'Partial' : 'Overdue')
+    })));
+  }
+  let notices = getNotices();
+  if (notices.length === 0) {
+    saveNotices([
+      { id: 1, title: 'Term 2 balance due by 25 July', tag: 'Fees', content: 'All fees must be cleared by 25 July. Late payments will incur a 10% penalty.', date: '2 days ago' },
+      { id: 2, title: 'Inter-house sports day — 18 July', tag: 'Event', content: 'Inter-house sports day will be held on 18 July. Parents are invited to attend.', date: '4 days ago' },
+      { id: 3, title: 'Mid-term reports released Friday', tag: 'Academic', content: 'Mid-term reports will be released on Friday. Teachers must submit grades by Wednesday.', date: '6 days ago' }
+    ]);
+  }
+  let timetable = getTimetable();
+  if (timetable.length === 0) {
+    saveTimetable([
+      { id: 1, day: 'Monday', time: '08:00 - 09:00', subject: 'Mathematics', class: 'Grade 10A', teacher: 'Mr. Banda' },
+      { id: 2, day: 'Monday', time: '09:00 - 10:00', subject: 'English', class: 'Grade 11A', teacher: 'Mrs. Phiri' },
+      { id: 3, day: 'Tuesday', time: '08:00 - 09:00', subject: 'Biology', class: 'Grade 12A', teacher: 'Mr. Mwansa' },
+      { id: 4, day: 'Tuesday', time: '10:00 - 11:00', subject: 'History', class: 'Grade 9A', teacher: 'Mrs. Zulu' },
+      { id: 5, day: 'Wednesday', time: '08:00 - 09:00', subject: 'Mathematics', class: 'Grade 11A', teacher: 'Mr. Banda' },
+      { id: 6, day: 'Wednesday', time: '09:00 - 10:00', subject: 'English', class: 'Grade 10A', teacher: 'Mrs. Phiri' }
+    ]);
+  }
+}
+seedDemoData();
+
+// ── RENDER DASHBOARD ──
+function renderDashboard() {
+  const students = getStudents();
+  const staff = getStaff();
+  const classes = getClasses();
+  const fees = getFees();
+  const notices = getNotices();
+  const apps = getApplications();
+
+  document.getElementById('statStudents').innerText = students.length;
+  document.getElementById('statStaff').innerText = staff.length;
+  document.getElementById('navStudentCount').innerText = students.length;
+  document.getElementById('navStaffCount').innerText = staff.length;
+  document.getElementById('navClassCount').innerText = classes.length;
+  document.getElementById('navFeeCount').innerText = fees.length;
+  document.getElementById('navAppCount').innerText = apps.length;
+  document.getElementById('navNoticeCount').innerText = notices.length;
+  document.getElementById('staffPresent').innerText = staff.length + ' / ' + staff.length;
+
+  const totalFee = fees.reduce((sum, f) => sum + f.amount, 0);
+  const paidFee = fees.filter(f => f.status === 'Paid').reduce((sum, f) => sum + f.amount, 0);
+  const overdueCount = fees.filter(f => f.status === 'Overdue').length;
+  document.getElementById('statFees').innerText = 'K' + totalFee.toLocaleString();
+  document.getElementById('statOverdue').innerText = overdueCount;
+  const pct = totalFee > 0 ? Math.round((paidFee / totalFee) * 100) : 0;
+  document.getElementById('feeTrend').innerText = pct + '% collected';
+
+  const tbody = document.getElementById('feeTableBody');
+  if (fees.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px;">No payments recorded yet</td></tr>';
+  } else {
+    tbody.innerHTML = fees.slice(0, 5).map(f => {
+      const statusClass = f.status === 'Paid' ? 'status-paid' : f.status === 'Partial' ? 'status-partial' : 'status-overdue';
+      const initials = f.student.split(' ').map(w=>w[0]).join('').slice(0,2);
+      return `<tr>
+        <td><div class="name-cell"><span class="mini-avatar">${initials}</span><div><div class="row-name">${f.student}</div></div></div></td>
+        <td>—</td>
+        <td>K${f.amount}</td>
+        <td><span class="status-pill ${statusClass}">${f.status}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  const grades = { '8': 0, '9': 0, '10': 0, '11': 0, '12': 0 };
+  students.forEach(s => { if (grades[s.grade] !== undefined) grades[s.grade]++; });
+  const max = Math.max(1, ...Object.values(grades));
+  ['8','9','10','11','12'].forEach(g => {
+    document.getElementById('g'+g+'count').innerText = grades[g] + ' students';
+    document.getElementById('g'+g+'bar').style.width = Math.round((grades[g]/max)*100) + '%';
+  });
+
+  const noticeList = document.getElementById('noticeList');
+  if (notices.length === 0) {
+    noticeList.innerHTML = '<div class="notice-item" style="text-align:center;color:var(--muted);padding:12px 0;">No notices posted yet</div>';
+  } else {
+    noticeList.innerHTML = notices.slice(0, 3).map(n => `
+      <div class="notice-item">
+        <span class="notice-tag tag-${n.tag.toLowerCase()}">${n.tag}</span>
+        <div class="notice-title">${n.title}</div>
+        <div class="notice-date">Posted ${n.date}</div>
+      </div>
+    `).join('');
+  }
+}
+
+// ── STUDENT CRUD ──
+function renderStudentsTable() {
+  const students = getStudents();
+  const tbody = document.getElementById('studentsTableBody');
+  if (students.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">No students enrolled</td></tr>';
+    return;
+  }
+  tbody.innerHTML = students.map((s, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${s.name}</strong></td>
+      <td>Grade ${s.grade}</td>
+      <td>${s.number || '—'}</td>
+      <td>K${s.balance || 0}</td>
+      <td>
+        <button class="action-btn edit" onclick="editStudent(${s.id})">✏️ Edit</button>
+        <button class="action-btn delete" onclick="deleteStudent(${s.id})">🗑️ Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openAddStudentModal() {
+  document.getElementById('studentModalTitle').innerText = 'Add Student';
+  document.getElementById('editStudentId').value = '';
+  document.getElementById('modalStudentName').value = '';
+  document.getElementById('modalStudentGrade').value = '10';
+  document.getElementById('modalStudentBalance').value = '0';
+  document.getElementById('studentModal').style.display = 'flex';
+}
+
+function editStudent(id) {
+  const students = getStudents();
+  const s = students.find(st => st.id === id);
+  if (!s) return;
+  document.getElementById('studentModalTitle').innerText = 'Edit Student';
+  document.getElementById('editStudentId').value = id;
+  document.getElementById('modalStudentName').value = s.name;
+  document.getElementById('modalStudentGrade').value = s.grade;
+  document.getElementById('modalStudentBalance').value = s.balance || 0;
+  document.getElementById('studentModal').style.display = 'flex';
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).style.display = 'none';
+}
+
+function saveStudent() {
+  const id = document.getElementById('editStudentId').value;
+  const name = document.getElementById('modalStudentName').value.trim();
+  const grade = document.getElementById('modalStudentGrade').value;
+  const balance = parseInt(document.getElementById('modalStudentBalance').value) || 0;
+
+  if (!name) { alert('Please enter a name.'); return; }
+
+  let students = getStudents();
+  if (id) {
+    const index = students.findIndex(s => s.id == id);
+    if (index !== -1) {
+      students[index] = { ...students[index], name, grade, balance };
+    }
+  } else {
+    const newId = students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1;
+    const number = 'MTS/' + new Date().getFullYear() + '/' + String(newId).padStart(3,'0');
+    students.push({ id: newId, name, grade, number, balance });
+  }
+  saveStudents(students);
+
+  let fees = getFees();
+  const feeRecord = fees.find(f => f.student === name);
+  if (feeRecord) {
+    feeRecord.amount = balance;
+    feeRecord.status = balance === 0 ? 'Paid' : (balance < 1000 ? 'Partial' : 'Overdue');
+  } else {
+    const newId = fees.length > 0 ? Math.max(...fees.map(f => f.id || 0)) + 1 : 1;
+    fees.push({ id: newId, student: name, amount: balance, status: balance === 0 ? 'Paid' : 'Overdue' });
+  }
+  saveFees(fees);
+
+  closeModal('studentModal');
+  renderDashboard();
+  renderStudentsTable();
+  renderFeesTable();
+  alert('✅ Student saved!');
+}
+
+function deleteStudent(id) {
+  if (!confirm('Are you sure you want to delete this student?')) return;
+  let students = getStudents();
+  const student = students.find(s => s.id === id);
+  students = students.filter(s => s.id !== id);
+  saveStudents(students);
+  let fees = getFees();
+  fees = fees.filter(f => f.student !== student.name);
+  saveFees(fees);
+  renderDashboard();
+  renderStudentsTable();
+  renderFeesTable();
+  alert('🗑️ Student deleted.');
+}
+
+// ── STAFF CRUD ──
+function renderStaffTable() {
+  const staff = getStaff();
+  const tbody = document.getElementById('staffTableBody');
+  if (staff.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">No staff members</td></tr>';
+    return;
+  }
+  tbody.innerHTML = staff.map((s, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${s.name}</strong></td>
+      <td>${s.role || 'Teacher'}</td>
+      <td>${s.department || '—'}</td>
+      <td>
+        <button class="action-btn edit" onclick="editStaff(${s.id})">✏️ Edit</button>
+        <button class="action-btn delete" onclick="deleteStaff(${s.id})">🗑️ Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openAddStaffModal() {
+  document.getElementById('staffModalTitle').innerText = 'Add Staff';
+  document.getElementById('editStaffId').value = '';
+  document.getElementById('modalStaffName').value = '';
+  document.getElementById('modalStaffRole').value = 'Teacher';
+  document.getElementById('modalStaffDept').value = '';
+  document.getElementById('staffModal').style.display = 'flex';
+}
+
+function editStaff(id) {
+  const staff = getStaff();
+  const s = staff.find(st => st.id === id);
+  if (!s) return;
+  document.getElementById('staffModalTitle').innerText = 'Edit Staff';
+  document.getElementById('editStaffId').value = id;
+  document.getElementById('modalStaffName').value = s.name;
+  document.getElementById('modalStaffRole').value = s.role || 'Teacher';
+  document.getElementById('modalStaffDept').value = s.department || '';
+  document.getElementById('staffModal').style.display = 'flex';
+}
+
+function saveStaff() {
+  const id = document.getElementById('editStaffId').value;
+  const name = document.getElementById('modalStaffName').value.trim();
+  const role = document.getElementById('modalStaffRole').value;
+  const department = document.getElementById('modalStaffDept').value.trim();
+
+  if (!name) { alert('Please enter a name.'); return; }
+
+  let staff = getStaff();
+  if (id) {
+    const index = staff.findIndex(s => s.id == id);
+    if (index !== -1) {
+      staff[index] = { ...staff[index], name, role, department };
+    }
+  } else {
+    const newId = staff.length > 0 ? Math.max(...staff.map(s => s.id)) + 1 : 1;
+    staff.push({ id: newId, name, role, department });
+  }
+  saveStaffList(staff);
+
+  let classes = getClasses();
+  classes.forEach(c => {
+    if (c.teacherId == id || (id && c.teacherId == id)) {
+      c.teacherName = name;
+    }
+  });
+  saveClasses(classes);
+
+  closeModal('staffModal');
+  renderDashboard();
+  renderStaffTable();
+  renderClassesTable();
+  alert('✅ Staff saved!');
+}
+
+function deleteStaff(id) {
+  if (!confirm('Are you sure you want to delete this staff member?')) return;
+  let staff = getStaff();
+  staff = staff.filter(s => s.id !== id);
+  saveStaffList(staff);
+  let classes = getClasses();
+  classes = classes.filter(c => c.teacherId != id);
+  saveClasses(classes);
+  renderDashboard();
+  renderStaffTable();
+  renderClassesTable();
+  alert('🗑️ Staff deleted.');
+}
+
+// ── CLASS CRUD ──
+function renderClassesTable() {
+  const classes = getClasses();
+  const students = getStudents();
+  const tbody = document.getElementById('classesTableBody');
+
+  if (classes.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">No classes created yet</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = classes.map((c, i) => {
+    const studentCount = students.filter(s => s.grade == c.grade).length;
+    const teacherName = c.teacherName || 'Not assigned';
+    return `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${c.name}</strong> <span style="color:var(--muted);font-size:0.7rem;">(Grade ${c.grade})</span></td>
+        <td>${teacherName}</td>
+        <td>${studentCount}</td>
+        <td>
+          <button class="action-btn view" onclick="viewRoster(${c.id})">👀 View</button>
+          <button class="action-btn edit" onclick="editClass(${c.id})">✏️ Edit</button>
+          <button class="action-btn delete" onclick="deleteClass(${c.id})">🗑️ Delete</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function populateTeacherSelect(selectedId) {
+  const staff = getStaff();
+  const select = document.getElementById('modalClassTeacher');
+  select.innerHTML = '<option value="">— Select Teacher —</option>';
+  staff.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.name + ' (' + (s.department || s.role || 'Staff') + ')';
+    if (selectedId && s.id == selectedId) opt.selected = true;
+    select.appendChild(opt);
+  });
+}
+
+function openAddClassModal() {
+  document.getElementById('classModalTitle').innerText = 'Add Class';
+  document.getElementById('editClassId').value = '';
+  document.getElementById('modalClassName').value = '';
+  document.getElementById('modalClassGrade').value = '10';
+  document.getElementById('modalClassRoom').value = '';
+  populateTeacherSelect(null);
+  document.getElementById('classModal').style.display = 'flex';
+}
+
+function editClass(id) {
+  const classes = getClasses();
+  const c = classes.find(cls => cls.id === id);
+  if (!c) return;
+  document.getElementById('classModalTitle').innerText = 'Edit Class';
+  document.getElementById('editClassId').value = id;
+  document.getElementById('modalClassName').value = c.name;
+  document.getElementById('modalClassGrade').value = c.grade;
+  document.getElementById('modalClassRoom').value = c.room || '';
+  populateTeacherSelect(c.teacherId || null);
+  document.getElementById('classModal').style.display = 'flex';
+}
+
+function saveClass() {
+  const id = document.getElementById('editClassId').value;
+  const name = document.getElementById('modalClassName').value.trim();
+  const grade = document.getElementById('modalClassGrade').value;
+  const teacherId = document.getElementById('modalClassTeacher').value;
+  const room = document.getElementById('modalClassRoom').value.trim();
+
+  if (!name) { alert('Please enter a class name.'); return; }
+
+  let classes = getClasses();
+  const staff = getStaff();
+  const teacher = staff.find(s => s.id == teacherId);
+
+  if (id) {
+    const index = classes.findIndex(c => c.id == id);
+    if (index !== -1) {
+      classes[index] = {
+        ...classes[index],
+        name,
+        grade,
+        teacherId: teacherId || null,
+        teacherName: teacher ? teacher.name : 'Not assigned',
+        room
+      };
+    }
+  } else {
+    const newId = classes.length > 0 ? Math.max(...classes.map(c => c.id)) + 1 : 1;
+    classes.push({
+      id: newId,
+      name,
+      grade,
+      teacherId: teacherId || null,
+      teacherName: teacher ? teacher.name : 'Not assigned',
+      room
+    });
+  }
+  saveClasses(classes);
+
+  closeModal('classModal');
+  renderDashboard();
+  renderClassesTable();
+  alert('✅ Class saved!');
+}
+
+function deleteClass(id) {
+  if (!confirm('Are you sure you want to delete this class?')) return;
+  let classes = getClasses();
+  classes = classes.filter(c => c.id !== id);
+  saveClasses(classes);
+  renderDashboard();
+  renderClassesTable();
+  alert('🗑️ Class deleted.');
+}
+
+function viewRoster(id) {
+  const classes = getClasses();
+  const c = classes.find(cls => cls.id === id);
+  if (!c) return;
+
+  const students = getStudents();
+  const classStudents = students.filter(s => s.grade == c.grade);
+
+  document.getElementById('rosterTitle').innerText = '📚 ' + c.name + ' Roster';
+
+  let html = '';
+  html += `<p style="margin-bottom:12px;"><strong>Teacher:</strong> ${c.teacherName || 'Not assigned'} | <strong>Room:</strong> ${c.room || '—'} | <strong>Total:</strong> ${classStudents.length} students</p>`;
+
+  if (classStudents.length === 0) {
+    html += '<p style="color:var(--muted);">No students enrolled in this class yet.</p>';
+  } else {
+    html += `<table><thead><tr><th>#</th><th>Name</th><th>Student Number</th><th>Balance</th></tr></thead><tbody>`;
+    classStudents.forEach((s, i) => {
+      html += `<tr><td>${i+1}</td><td>${s.name}</td><td>${s.number || '—'}</td><td>K${s.balance || 0}</td></tr>`;
+    });
+    html += `</tbody></table>`;
+  }
+
+  document.getElementById('rosterContent').innerHTML = html;
+  document.getElementById('rosterModal').style.display = 'flex';
+}
+
+// ── FEE CRUD ──
+function renderFeesTable() {
+  const fees = getFees();
+  const tbody = document.getElementById('feesTableBody');
+  
+  if (!tbody) return;
+  
+  if (fees.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">No fee records</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = fees.map((f, i) => {
+    const statusClass = f.status === 'Paid' ? 'status-paid' : f.status === 'Partial' ? 'status-partial' : 'status-overdue';
+    return `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${f.student}</strong></td>
+        <td>K${f.amount}</td>
+        <td><span class="status-pill ${statusClass}">${f.status}</span></td>
+        <td>
+          <button class="action-btn edit" onclick="editFee(${f.id || i})">✏️ Edit</button>
+          <button class="action-btn delete" onclick="deleteFee(${f.id || i})">🗑️ Delete</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function populateFeeStudentSelect(selectedName) {
+  const students = getStudents();
+  const select = document.getElementById('modalFeeStudent');
+  select.innerHTML = '<option value="">— Select Student —</option>';
+  students.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.name;
+    opt.textContent = s.name + ' (Grade ' + s.grade + ')';
+    if (selectedName && s.name === selectedName) opt.selected = true;
+    select.appendChild(opt);
+  });
+}
+
+function openAddFeeModal() {
+  document.getElementById('feeModalTitle').innerText = 'Add Fee Record';
+  document.getElementById('editFeeId').value = '';
+  document.getElementById('modalFeeAmount').value = '0';
+  document.getElementById('modalFeeStatus').value = 'Paid';
+  populateFeeStudentSelect(null);
+  document.getElementById('feeModal').style.display = 'flex';
+}
+
+function editFee(id) {
+  const fees = getFees();
+  const f = fees.find(fee => fee.id == id);
+  if (!f) return;
+  document.getElementById('feeModalTitle').innerText = 'Edit Fee Record';
+  document.getElementById('editFeeId').value = id;
+  document.getElementById('modalFeeAmount').value = f.amount;
+  document.getElementById('modalFeeStatus').value = f.status;
+  populateFeeStudentSelect(f.student);
+  document.getElementById('feeModal').style.display = 'flex';
+}
+
+function saveFee() {
+  const id = document.getElementById('editFeeId').value;
+  const student = document.getElementById('modalFeeStudent').value;
+  const amount = parseInt(document.getElementById('modalFeeAmount').value) || 0;
+  const status = document.getElementById('modalFeeStatus').value;
+
+  if (!student) { alert('Please select a student.'); return; }
+
+  let fees = getFees();
+  
+  if (id) {
+    const index = fees.findIndex(f => f.id == id);
+    if (index !== -1) {
+      fees[index] = { ...fees[index], student, amount, status };
+    }
+  } else {
+    const newId = fees.length > 0 ? Math.max(...fees.map(f => f.id || 0)) + 1 : 1;
+    fees.push({ id: newId, student, amount, status });
+  }
+  saveFees(fees);
+
+  const students = getStudents();
+  const s = students.find(st => st.name === student);
+  if (s) {
+    const studentFees = fees.filter(f => f.student === student);
+    const totalFee = studentFees.reduce((sum, f) => sum + f.amount, 0);
+    s.balance = totalFee;
+    saveStudents(students);
+  }
+
+  closeModal('feeModal');
+  renderDashboard();
+  renderFeesTable();
+  alert('✅ Fee record saved!');
+}
+
+function deleteFee(id) {
+  if (!confirm('Are you sure you want to delete this fee record?')) return;
+  let fees = getFees();
+  const fee = fees.find(f => f.id == id);
+  fees = fees.filter(f => f.id !== id);
+  saveFees(fees);
+
+  if (fee) {
+    const students = getStudents();
+    const s = students.find(st => st.name === fee.student);
+    if (s) {
+      const studentFees = fees.filter(f => f.student === fee.student);
+      const totalFee = studentFees.reduce((sum, f) => sum + f.amount, 0);
+      s.balance = totalFee;
+      saveStudents(students);
+    }
+  }
+
+  renderDashboard();
+  renderFeesTable();
+  alert('🗑️ Fee record deleted.');
+}
+
+// ── APPLICATIONS CRUD ──
+function renderApplicationsTable() {
+  const apps = getApplications();
+  const tbody = document.getElementById('applicationsTableBody');
+  
+  if (!tbody) return;
+  
+  const countEl = document.getElementById('appCount');
+  const navCountEl = document.getElementById('navAppCount');
+  if (countEl) countEl.innerText = apps.length;
+  if (navCountEl) navCountEl.innerText = apps.length;
+  
+  if (apps.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:30px;">No applications submitted yet</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = apps.map((a, i) => {
+    const statusColors = {
+      'Pending': 'var(--amber)',
+      'Approved': 'var(--green)',
+      'Rejected': 'var(--red)'
+    };
+    const statusClasses = {
+      'Pending': 'status-pending',
+      'Approved': 'status-paid',
+      'Rejected': 'status-overdue'
+    };
+    return `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${a.studentName}</strong></td>
+        <td><span style="font-size:0.7rem;background:${a.type === 'Transfer' ? 'rgba(44,95,138,0.12)' : 'rgba(46,125,82,0.12)'};padding:2px 8px;border-radius:12px;">${a.type}</span></td>
+        <td>Grade ${a.grade}</td>
+        <td>${a.parentName}</td>
+        <td>${a.phone}</td>
+        <td><span class="status-pill ${statusClasses[a.status]}" style="color:${statusColors[a.status]};">${a.status}</span></td>
+        <td>
+          ${a.status === 'Pending' ? `
+            <button class="action-btn edit" onclick="approveApplication(${a.id})">✅ Approve</button>
+            <button class="action-btn delete" onclick="rejectApplication(${a.id})">❌ Reject</button>
+          ` : a.status === 'Approved' ? `
+            <span style="color:var(--green);font-weight:600;font-size:0.7rem;">✓ Approved</span>
+          ` : `
+            <span style="color:var(--red);font-weight:600;font-size:0.7rem;">✗ Rejected</span>
+          `}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function approveApplication(id) {
+  if (!confirm('Approve this application? This will add the student to the school.')) return;
+  
+  let apps = getApplications();
+  const app = apps.find(a => a.id === id);
+  if (!app) return;
+  
+  app.status = 'Approved';
+  saveApplications(apps);
+  
+  let students = getStudents();
+  const newId = students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1;
+  students.push({
+    id: newId,
+    name: app.studentName,
+    grade: app.grade,
+    number: 'MTS/' + new Date().getFullYear() + '/' + String(newId).padStart(3,'0'),
+    balance: 0,
+    parentName: app.parentName,
+    phone: app.phone,
+    email: app.email,
+    address: app.address
+  });
+  saveStudents(students);
+  
+  let fees = getFees();
+  fees.push({
+    id: fees.length > 0 ? Math.max(...fees.map(f => f.id || 0)) + 1 : 1,
+    student: app.studentName,
+    amount: 0,
+    status: 'Paid'
+  });
+  saveFees(fees);
+  
+  renderApplicationsTable();
+  renderDashboard();
+  renderStudentsTable();
+  renderFeesTable();
+  alert('✅ Application approved! Student has been added to the school.');
+}
+
+function rejectApplication(id) {
+  if (!confirm('Reject this application?')) return;
+  
+  let apps = getApplications();
+  const app = apps.find(a => a.id === id);
+  if (!app) return;
+  
+  app.status = 'Rejected';
+  saveApplications(apps);
+  
+  renderApplicationsTable();
+  alert('❌ Application rejected.');
+}
+// ── TIMETABLE CRUD ──
+function renderTimetableTable() {
+  const timetable = getTimetable();
+  const tbody = document.getElementById('timetableTableBody');
+  
+  if (!tbody) return;
+  
+  if (timetable.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:30px;">No schedule entries</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = timetable.map((t, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${t.day}</strong></td>
+      <td>${t.time}</td>
+      <td>${t.subject}</td>
+      <td>${t.class}</td>
+      <td>${t.teacher}</td>
+      <td>
+        <button class="action-btn edit" onclick="editTimetable(${t.id})">✏️ Edit</button>
+        <button class="action-btn delete" onclick="deleteTimetable(${t.id})">🗑️ Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function populateTimetableSelects() {
+  const classes = getClasses();
+  const staff = getStaff();
+  
+  const classSelect = document.getElementById('modalTtClass');
+  classSelect.innerHTML = '<option value="">— Select Class —</option>';
+  classes.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.name;
+    opt.textContent = c.name;
+    classSelect.appendChild(opt);
+  });
+  
+  const teacherSelect = document.getElementById('modalTtTeacher');
+  teacherSelect.innerHTML = '<option value="">— Select Teacher —</option>';
+  staff.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.name;
+    opt.textContent = s.name + ' (' + (s.department || s.role || 'Staff') + ')';
+    teacherSelect.appendChild(opt);
+  });
+}
+
+function openAddTimetableModal() {
+  document.getElementById('timetableModalTitle').innerText = 'Add Schedule';
+  document.getElementById('editTimetableId').value = '';
+  document.getElementById('modalTtDay').value = 'Monday';
+  document.getElementById('modalTtTime').value = '';
+  document.getElementById('modalTtSubject').value = '';
+  populateTimetableSelects();
+  document.getElementById('timetableModal').style.display = 'flex';
+}
+
+function editTimetable(id) {
+  const timetable = getTimetable();
+  const t = timetable.find(item => item.id === id);
+  if (!t) return;
+  document.getElementById('timetableModalTitle').innerText = 'Edit Schedule';
+  document.getElementById('editTimetableId').value = id;
+  document.getElementById('modalTtDay').value = t.day;
+  document.getElementById('modalTtTime').value = t.time;
+  document.getElementById('modalTtSubject').value = t.subject;
+  populateTimetableSelects();
+  document.getElementById('modalTtClass').value = t.class;
+  document.getElementById('modalTtTeacher').value = t.teacher;
+  document.getElementById('timetableModal').style.display = 'flex';
+}
+
+function saveTimetable() {
+  const id = document.getElementById('editTimetableId').value;
+  const day = document.getElementById('modalTtDay').value;
+  const time = document.getElementById('modalTtTime').value.trim();
+  const subject = document.getElementById('modalTtSubject').value.trim();
+  const classVal = document.getElementById('modalTtClass').value;
+  const teacher = document.getElementById('modalTtTeacher').value;
+
+  if (!time || !subject || !classVal || !teacher) {
+    alert('Please fill in all fields.');
+    return;
+  }
+
+  let timetable = getTimetable();
+  
+  if (id) {
+    const index = timetable.findIndex(t => t.id == id);
+    if (index !== -1) {
+      timetable[index] = { ...timetable[index], day, time, subject, class: classVal, teacher };
+    }
+  } else {
+    const newId = timetable.length > 0 ? Math.max(...timetable.map(t => t.id)) + 1 : 1;
+    timetable.push({ id: newId, day, time, subject, class: classVal, teacher });
+  }
+  saveTimetable(timetable);
+
+  closeModal('timetableModal');
+  renderTimetableTable();
+  alert('✅ Schedule saved!');
+}
+
+function deleteTimetable(id) {
+  if (!confirm('Are you sure you want to delete this schedule entry?')) return;
+  let timetable = getTimetable();
+  timetable = timetable.filter(t => t.id !== id);
+  saveTimetable(timetable);
+  renderTimetableTable();
+  alert('🗑️ Schedule entry deleted.');
+}
+// ── NOTICE CRUD ──
+function renderNoticesTable() {
+  const notices = getNotices();
+  const tbody = document.getElementById('noticesTableBody');
+  
+  if (!tbody) return;
+  
+  if (notices.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px;">No notices posted</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = notices.map((n, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${n.title}</strong></td>
+      <td><span class="notice-tag tag-${n.tag.toLowerCase()}">${n.tag}</span></td>
+      <td>${n.content ? n.content.substring(0, 50) + (n.content.length > 50 ? '...' : '') : '—'}</td>
+      <td>${n.date}</td>
+      <td>
+        <button class="action-btn edit" onclick="editNotice(${n.id})">✏️ Edit</button>
+        <button class="action-btn delete" onclick="deleteNotice(${n.id})">🗑️ Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openAddNoticeModal() {
+  document.getElementById('noticeModalTitle').innerText = 'Post Notice';
+  document.getElementById('editNoticeId').value = '';
+  document.getElementById('modalNoticeTitle').value = '';
+  document.getElementById('modalNoticeTag').value = 'Fees';
+  document.getElementById('modalNoticeContent').value = '';
+  document.getElementById('noticeModal').style.display = 'flex';
+}
+
+function editNotice(id) {
+  const notices = getNotices();
+  const n = notices.find(notice => notice.id === id);
+  if (!n) return;
+  document.getElementById('noticeModalTitle').innerText = 'Edit Notice';
+  document.getElementById('editNoticeId').value = id;
+  document.getElementById('modalNoticeTitle').value = n.title;
+  document.getElementById('modalNoticeTag').value = n.tag;
+  document.getElementById('modalNoticeContent').value = n.content || '';
+  document.getElementById('noticeModal').style.display = 'flex';
+}
+
+function saveNotice() {
+  const id = document.getElementById('editNoticeId').value;
+  const title = document.getElementById('modalNoticeTitle').value.trim();
+  const tag = document.getElementById('modalNoticeTag').value;
+  const content = document.getElementById('modalNoticeContent').value.trim();
+
+  if (!title) { alert('Please enter a title.'); return; }
+
+  let notices = getNotices();
+  
+  if (id) {
+    const index = notices.findIndex(n => n.id == id);
+    if (index !== -1) {
+      notices[index] = { ...notices[index], title, tag, content };
+    }
+  } else {
+    const newId = notices.length > 0 ? Math.max(...notices.map(n => n.id)) + 1 : 1;
+    notices.unshift({ id: newId, title, tag, content, date: 'Just now' });
+  }
+  saveNotices(notices);
+
+  closeModal('noticeModal');
+  renderNoticesTable();
+  renderDashboard();
+  alert('✅ Notice saved!');
+}
+
+function deleteNotice(id) {
+  if (!confirm('Are you sure you want to delete this notice?')) return;
+  let notices = getNotices();
+  notices = notices.filter(n => n.id !== id);
+  saveNotices(notices);
+  renderNoticesTable();
+  renderDashboard();
+  alert('🗑️ Notice deleted.');
+}
+
+// ── REPORTS ──
+function renderReports() {
+  const students = getStudents();
+  const staff = getStaff();
+  const fees = getFees();
+  const apps = getApplications();
+  const classes = getClasses();
+
+  // Student stats
+  const grades = { '8': 0, '9': 0, '10': 0, '11': 0, '12': 0 };
+  students.forEach(s => { if (grades[s.grade] !== undefined) grades[s.grade]++; });
+  let studentHtml = `<p><strong>Total:</strong> ${students.length}</p>`;
+  Object.keys(grades).forEach(g => {
+    studentHtml += `<p style="font-size:0.85rem;color:var(--muted);">Grade ${g}: ${grades[g]} students</p>`;
+  });
+  document.getElementById('reportStudents').innerHTML = studentHtml;
+
+  // Fee stats
+  const totalFee = fees.reduce((sum, f) => sum + f.amount, 0);
+  const paidFee = fees.filter(f => f.status === 'Paid').reduce((sum, f) => sum + f.amount, 0);
+  const partialFee = fees.filter(f => f.status === 'Partial').reduce((sum, f) => sum + f.amount, 0);
+  const overdueFee = fees.filter(f => f.status === 'Overdue').reduce((sum, f) => sum + f.amount, 0);
+  document.getElementById('reportFees').innerHTML = `
+    <p><strong>Total Fees:</strong> K${totalFee.toLocaleString()}</p>
+    <p style="color:var(--green);">✅ Paid: K${paidFee.toLocaleString()}</p>
+    <p style="color:var(--amber);">🟡 Partial: K${partialFee.toLocaleString()}</p>
+    <p style="color:var(--red);">🔴 Overdue: K${overdueFee.toLocaleString()}</p>
+    <p style="font-size:0.85rem;color:var(--muted);">Collection Rate: ${totalFee > 0 ? Math.round((paidFee/totalFee)*100) : 0}%</p>
+  `;
+
+  // Staff stats
+  const roles = {};
+  staff.forEach(s => { roles[s.role || 'Teacher'] = (roles[s.role || 'Teacher'] || 0) + 1; });
+  let staffHtml = `<p><strong>Total:</strong> ${staff.length}</p>`;
+  Object.keys(roles).forEach(r => {
+    staffHtml += `<p style="font-size:0.85rem;color:var(--muted);">${r}: ${roles[r]}</p>`;
+  });
+  document.getElementById('reportStaff').innerHTML = staffHtml;
+
+  // Application stats
+  const pending = apps.filter(a => a.status === 'Pending').length;
+  const approved = apps.filter(a => a.status === 'Approved').length;
+  const rejected = apps.filter(a => a.status === 'Rejected').length;
+  document.getElementById('reportApplications').innerHTML = `
+    <p><strong>Total:</strong> ${apps.length}</p>
+    <p style="color:var(--amber);">⏳ Pending: ${pending}</p>
+    <p style="color:var(--green);">✅ Approved: ${approved}</p>
+    <p style="color:var(--red);">❌ Rejected: ${rejected}</p>
+  `;
+
+  // Settings
+  document.getElementById('settingsTotalStudents').innerText = students.length;
+  document.getElementById('settingsTotalStaff').innerText = staff.length;
+}
+
+// ── EXPORT REPORT ──
+function exportReport() {
+  const students = getStudents();
+  const staff = getStaff();
+  const fees = getFees();
+  const apps = getApplications();
+  
+  let csv = 'Maglarian Trust School Report\n\n';
+  csv += 'Students\n';
+  csv += 'Name,Grade,Student Number,Balance\n';
+  students.forEach(s => {
+    csv += `${s.name},${s.grade},${s.number || 'N/A'},${s.balance}\n`;
+  });
+  csv += '\nStaff\n';
+  csv += 'Name,Role,Department\n';
+  staff.forEach(s => {
+    csv += `${s.name},${s.role || 'Teacher'},${s.department || 'N/A'}\n`;
+  });
+  csv += '\nFees\n';
+  csv += 'Student,Amount,Status\n';
+  fees.forEach(f => {
+    csv += `${f.student},${f.amount},${f.status}\n`;
+  });
+  csv += '\nApplications\n';
+  csv += 'Student,Type,Grade,Status\n';
+  apps.forEach(a => {
+    csv += `${a.studentName},${a.type},${a.grade},${a.status}\n`;
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'School_Report_' + new Date().toISOString().split('T')[0] + '.csv';
+  link.click();
+  alert('📥 Report exported as CSV!');
+}
+
+function printReport() {
+  window.print();
+}
+// ── RESET DATA ──
+function resetAllData() {
+  if (!confirm('⚠️ Are you sure you want to delete ALL data? This cannot be undone!')) return;
+  if (!confirm('Last warning! All students, staff, classes, fees, notices, and applications will be lost. Continue?')) return;
+  
+  localStorage.removeItem('mts_students');
+  localStorage.removeItem('mts_staff');
+  localStorage.removeItem('mts_classes');
+  localStorage.removeItem('mts_fees');
+  localStorage.removeItem('mts_notices');
+  localStorage.removeItem('mts_applications');
+  localStorage.removeItem('mts_timetable');
+  
+  seedDemoData();
+  renderDashboard();
+  renderStudentsTable();
+  renderStaffTable();
+  renderClassesTable();
+  renderFeesTable();
+  renderApplicationsTable();
+  renderTimetableTable();
+  renderNoticesTable();
+  renderReports();
+  alert('✅ Data reset successfully!');
+}
+
+// ── RECORD PAYMENT ──
+function recordPayment() {
+  let student = prompt("Enter student's full name:");
+  if (!student) return;
+  
+  const students = getStudents();
+  const s = students.find(st => st.name === student);
+  if (!s) {
+    alert('Student not found. Please check the name.');
+    return;
+  }
+  
+  let amount = parseInt(prompt("Enter amount paid (K):"));
+  if (isNaN(amount) || amount <= 0) {
+    alert('Please enter a valid amount.');
+    return;
+  }
+
+  let fees = getFees();
+  const existing = fees.find(f => f.student === student);
+  if (existing) {
+    existing.amount = Math.max(0, existing.amount - amount);
+    existing.status = existing.amount === 0 ? 'Paid' : (existing.amount < 500 ? 'Partial' : 'Overdue');
+  } else {
+    fees.push({ 
+      id: fees.length > 0 ? Math.max(...fees.map(f => f.id || 0)) + 1 : 1,
+      student: student, 
+      amount: 0, 
+      status: 'Paid' 
+    });
+  }
+  saveFees(fees);
+
+  const totalFee = fees.filter(f => f.student === student).reduce((sum, f) => sum + f.amount, 0);
+  s.balance = totalFee;
+  saveStudents(students);
+
+  alert('✅ Payment of K' + amount + ' recorded for ' + student);
+  renderDashboard();
+  renderStudentsTable();
+  renderFeesTable();
+}
+
+// ── NAVIGATION ──
+function navigateTo(section) {
+  document.querySelectorAll('[id^="section-"]').forEach(el => el.style.display = 'none');
+  const target = document.getElementById('section-' + section);
+  if (target) target.style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item[data-section]').forEach(el => {
+    if (el.dataset.section === section) el.classList.add('active');
+  });
+  // Refresh tables
+  if (section === 'students') renderStudentsTable();
+  if (section === 'staff') renderStaffTable();
+  if (section === 'classes') renderClassesTable();
+  if (section === 'fees') renderFeesTable();
+  if (section === 'applications') renderApplicationsTable();
+  if (section === 'timetable') renderTimetableTable();
+  if (section === 'notices') renderNoticesTable();
+  if (section === 'reports' || section === 'settings') renderReports();
+}
+
+document.querySelectorAll('.nav-item[data-section]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    navigateTo(this.dataset.section);
+  });
+});
+
+// ── LOGOUT ──
+function doLogout() {
+  try {
+    localStorage.removeItem('mts-role');
+    localStorage.removeItem('mts-user');
+  } catch(e) {}
+  window.location.href = 'index.html';
+}
+
+// ── INIT ──
+renderDashboard();
+renderStudentsTable();
+renderStaffTable();
+renderClassesTable();
+renderFeesTable();
+renderApplicationsTable();
+renderTimetableTable();
+renderNoticesTable();
+renderReports();
+
+// Close modals on overlay click
+document.getElementById('studentModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('studentModal');
+});
+document.getElementById('staffModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('staffModal');
+});
+document.getElementById('classModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('classModal');
+});
+document.getElementById('rosterModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('rosterModal');
+});
+document.getElementById('feeModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('feeModal');
+});
+document.getElementById('timetableModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('timetableModal');
+});
+document.getElementById('noticeModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('noticeModal');
+});
+</script>
+</body>
+</html>

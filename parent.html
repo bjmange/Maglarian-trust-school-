@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Dashboard — Maglarian Trust School</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #1B3A2D;
+  --navy2:   #244D3C;
+  --green:   #2E7D52;
+  --green2:  #3A9E68;
+  --cream:   #F8F4EC;
+  --cream2:  #EDE8DC;
+  --gold:    #C9A84C;
+  --text:    #1A2A22;
+  --muted:   #6B7B72;
+  --card:    #FFFFFF;
+  --border:  #D8E4DC;
+  --shadow:  rgba(27,58,45,0.12);
+  --red:     #C0392B;
+  --amber:   #B8860B;
+  --bg:      #F0EDE4;
+}
+[data-theme="dark"] {
+  --navy:    #0D2218;
+  --navy2:   #152E20;
+  --green:   #2E7D52;
+  --green2:  #3A9E68;
+  --cream:   #1E2E26;
+  --cream2:  #253523;
+  --gold:    #C9A84C;
+  --text:    #E8F0EC;
+  --muted:   #8FA898;
+  --card:    #1A2A22;
+  --border:  #2A3E32;
+  --shadow:  rgba(0,0,0,0.35);
+  --red:     #E74C3C;
+  --amber:   #D9A441;
+  --bg:      #111E17;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 18px;
+}
+.sidebar-logo {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.sidebar-logo span {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+.sidebar-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  line-height: 1.2;
+}
+.nav-section-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  padding: 14px 10px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: rgba(255,255,255,0.72);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.nav-item.active {
+  background: rgba(58,158,104,0.22);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+.nav-icon { width: 18px; text-align: center; font-size: 0.95rem; }
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.main {
+  padding: 28px 36px 60px;
+  max-width: 1180px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.greeting-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.greeting-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  position: relative;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.icon-btn .dot {
+  position: absolute; top: 6px; right: 7px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 1.5px solid var(--card);
+}
+.avatar-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 30px;
+  padding: 5px 14px 5px 5px;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.avatar-circle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--navy));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.avatar-name { font-size: 0.78rem; font-weight: 600; }
+.avatar-role { font-size: 0.68rem; color: var(--muted); }
+.child-switcher {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.child-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 9px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--shadow);
+  transition: all 0.2s;
+}
+.child-chip.active {
+  border-color: var(--green);
+  background: rgba(46,125,82,0.07);
+}
+.child-chip:hover { transform: scale(1.02); }
+.child-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--navy));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.child-info { text-align: left; }
+.child-name { font-size: 0.8rem; font-weight: 600; }
+.child-grade { font-size: 0.68rem; color: var(--muted); }
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.stat-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.stat-icon.green { background: rgba(46,125,82,0.12); }
+.stat-icon.gold  { background: rgba(201,168,76,0.16); }
+.stat-icon.red   { background: rgba(192,57,43,0.12); }
+.stat-icon.navy  { background: rgba(27,58,45,0.1); }
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.stat-trend {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+.stat-trend.up { background: rgba(46,125,82,0.14); color: var(--green); }
+.stat-trend.warn { background: rgba(184,134,11,0.14); color: var(--amber); }
+.stat-trend.down { background: rgba(192,57,43,0.14); color: var(--red); }
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 8px var(--shadow);
+  margin-bottom: 20px;
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.panel-link {
+  font-size: 0.76rem;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.perf-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.perf-row:last-child { border-bottom: none; }
+.perf-subject { font-size: 0.85rem; font-weight: 600; flex-shrink: 0; width: 120px; }
+.perf-track {flex: 1;
+  height: 8px;
+  border-radius: 20px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.perf-fill { height: 100%; border-radius: 20px; background: var(--green); }
+.perf-score { font-size: 0.8rem; font-weight: 700; width: 42px; text-align: right; flex-shrink: 0; }
+.assign-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.assign-item:last-child { border-bottom: none; }
+.assign-title { font-size: 0.85rem; font-weight: 600; }
+.assign-meta { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+.assign-due {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.due-soon { background: rgba(192,57,43,0.12); color: var(--red); }
+.due-mid  { background: rgba(184,134,11,0.14); color: var(--amber); }
+.due-far  { background: rgba(46,125,82,0.12); color: var(--green); }
+.notice-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.notice-item:last-child { border-bottom: none; }
+.notice-tag {
+  display: inline-block;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+.tag-fees   { background: rgba(192,57,43,0.12); color: var(--red); }
+.tag-event  { background: rgba(201,168,76,0.18); color: var(--amber); }
+.tag-academic { background: rgba(46,125,82,0.12); color: var(--green); }
+.tag-general { background: rgba(44,95,138,0.12); color: var(--blue); }
+.notice-title { font-size: 0.84rem; font-weight: 600; margin-bottom: 3px; }
+.notice-date { font-size: 0.7rem; color: var(--muted); }
+.fees-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.fees-ring {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.fees-ring-inner {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--card);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.fees-amount { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+.fees-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+.pay-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  background: linear-gradient(135deg, var(--green) 0%, var(--navy) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.pay-btn:hover { opacity: 0.9; }
+.theme-btn {
+  position: fixed;
+  top: 16px; right: 16px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: none;
+  align-items: center; justify-content: center;
+  font-size: 1rem;
+  z-index: 999;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+.modal-box {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.modal-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+.modal-box label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+.modal-box input, .modal-box select, .modal-box textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+}
+.modal-box textarea { resize: vertical; min-height: 60px; }
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+.modal-actions button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modal-actions .btn-submit {
+  background: linear-gradient(135deg, var(--green) 0%, var(--navy) 100%);
+  color: #fff;
+}
+.modal-actions .btn-cancel {
+  background: var(--border);
+  color: var(--text);
+}
+@media (max-width: 980px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .content-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: relative; height: auto; flex-direction: row;
+    align-items: center; overflow-x: auto; padding: 14px 16px; gap: 8px;
+  }
+    .sidebar-brand { display: none; }
+  .nav-section-label { display: none; }
+  .nav-item { flex-direction: column; gap: 4px; font-size: 0.62rem; padding: 8px 10px; white-space: nowrap; }
+  .sidebar-footer { margin-top: 0; padding-top: 0; border-top: none; }
+  .main { padding: 20px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .topbar { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<button class="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo"><span>MTS</span></div>
+      <div class="sidebar-brand-text">Maglarian<br>Trust School</div>
+    </div>
+
+    <div class="nav-section-label">Main</div>
+    <button class="nav-item active" data-section="dashboard"><span class="nav-icon">🏠</span> Dashboard</button>
+    <button class="nav-item" data-section="results"><span class="nav-icon">📊</span> Results</button>
+    <button class="nav-item" data-section="attendance"><span class="nav-icon">🗓️</span> Attendance</button>
+    <button class="nav-item" data-section="assignments"><span class="nav-icon">📋</span> Assignments</button>
+
+    <div class="nav-section-label">Account</div>
+    <button class="nav-item" data-section="fees"><span class="nav-icon">💰</span> Fees & Payments</button>
+    <button class="nav-item" data-section="notices"><span class="nav-icon">📢</span> Notices</button>
+    <button class="nav-item" onclick="openMessageModal()"><span class="nav-icon">✉️</span> Message a teacher</button>
+    <button class="nav-item" onclick="toggleTheme()"><span class="nav-icon">🌙</span> Dark mode</button>
+
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="doLogout()"><span class="nav-icon">↩️</span> Sign out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="greeting-eyebrow" id="greetingEyebrow">Welcome back</div>
+        <div class="greeting-title" id="greetingTitle">Hello, Parent 👋</div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" title="Notifications">🔔<span class="dot"></span></button>
+        <div class="avatar-chip">
+          <div class="avatar-circle" id="avatarInitials">PA</div>
+          <div>
+            <div class="avatar-name" id="avatarName">Parent</div>
+            <div class="avatar-role">Guardian</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD SECTION ── -->
+    <div id="section-dashboard">
+      <div class="child-switcher" id="childSwitcher"></div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon green">📈</div><span class="stat-trend up" id="avgTrend">+0%</span></div>
+          <div class="stat-value" id="parentAvg">—</div>
+          <div class="stat-label">Overall average</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon navy">🗓️</div><span class="stat-trend up">Good</span></div>
+          <div class="stat-value" id="attendanceStat">96%</div>
+          <div class="stat-label">Attendance this term</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon gold">📋</div><span class="stat-trend warn" id="assignTrend">0 due</span></div>
+          <div class="stat-value" id="assignStat">0</div>
+          <div class="stat-label">Assignments pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div class="stat-icon red">💰</div><span class="stat-trend down">Balance</span></div>
+          <div class="stat-value" id="parentFeeBalance">K0</div>
+          <div class="stat-label">Fees outstanding</div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Subject Performance</div><span class="panel-link" onclick="navigateTo('results')">Full report →</span></div>
+            <div id="parentPerformance"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Upcoming Assignments</div><span class="panel-link" onclick="navigateTo('assignments')">View all →</span></div>
+            <div id="parentAssignments"></div>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Fees Summary</div><span class="panel-link" onclick="navigateTo('fees')">Details →</span></div>
+            <div class="fees-box">
+              <div class="fees-ring" id="feeRing" style="background:conic-gradient(var(--green) 0% 0%, var(--border) 0% 100%);">
+                <div class="fees-ring-inner" id="parentFeePct">0%</div>
+              </div>
+              <div>
+                <div class="fees-amount" id="parentFeeAmt">K0 / K0</div>
+                <div class="fees-sub" id="parentFeeSub">Paid this term · K0 outstanding</div>
+              </div>
+            </div>
+            <button class="pay-btn" onclick="openPaymentModal()">💰 Make a payment</button>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><div class="panel-title">Notices</div><span class="panel-link" onclick="navigateTo('notices')">View all →</span></div>
+            <div id="parentNoticesList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- ── RESULTS SECTION ── -->
+    <div id="section-results" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">📊 Children's Results</div></div>
+        <div id="parentResultsList"></div>
+      </div>
+    </div>
+
+    <!-- ── ATTENDANCE SECTION ── -->
+    <div id="section-attendance" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">🗓️ Attendance Records</div></div>
+        <div id="parentAttendance"></div>
+      </div>
+    </div>
+
+    <!-- ── ASSIGNMENTS SECTION ── -->
+    <div id="section-assignments" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">📋 All Assignments</div></div>
+        <div id="parentAllAssignments"></div>
+      </div>
+    </div>
+
+    <!-- ── FEES SECTION ── -->
+    <div id="section-fees" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">💰 Fee Details</div></div>
+        <div id="parentFeeDetails"></div>
+        <button class="pay-btn" onclick="openPaymentModal()" style="margin-top:16px;">💰 Make a payment</button>
+      </div>
+    </div>
+
+    <!-- ── NOTICES SECTION ── -->
+    <div id="section-notices" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">📢 All Notices</div></div>
+        <div id="parentAllNotices"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ── MODAL for Message a Teacher ── -->
+<div class="modal-overlay" id="messageModal">
+  <div class="modal-box">
+    <h3>✉️ Message a Teacher</h3>
+    <label>Teacher</label>
+    <select id="msgTeacher">
+      <option value="">— Select Teacher —</option>
+    </select>
+    <label>Subject</label>
+    <input type="text" id="msgSubject" placeholder="e.g. Question about homework">
+    <label>Message</label>
+    <textarea id="msgContent" rows="4" placeholder="Type your message here..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('messageModal')">Cancel</button>
+      <button class="btn-submit" onclick="sendMessage()">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL for Payment ── -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-box">
+    <h3>💰 Make a Payment</h3>
+    <label>Student</label>
+    <select id="payStudent">
+      <option value="">— Select Student —</option>
+    </select>
+    <label>Amount (K)</label>
+    <input type="number" id="payAmount" value="0" min="0">
+    <label>Payment Method</label>
+    <select id="payMethod">
+      <option value="Cash">Cash</option>
+      <option value="Bank Transfer">Bank Transfer</option>
+      <option value="Mobile Money">Mobile Money</option>
+      <option value="Cheque">Cheque</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('paymentModal')">Cancel</button>
+      <button class="btn-submit" onclick="processPayment()">Submit Payment</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── SESSION ──
+function initSession() {
+  let user = null;
+  try { user = localStorage.getItem('mts-user'); } catch(e) {}
+  if (!user) user = 'Parent';
+  document.getElementById('greetingTitle').textContent = 'Hello, ' + user + ' 👋';
+  document.getElementById('avatarName').textContent = user;
+  const initials = user.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'PA';
+  document.getElementById('avatarInitials').textContent = initials;
+  const hour = new Date().getHours();
+  document.getElementById('greetingEyebrow').textContent =
+    hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+}
+initSession();
+
+// ── THEME ──
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  try { localStorage.setItem('mts-theme', isDark ? 'light' : 'dark'); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem('mts-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+} catch(e) {}
+
+// ── DATA HELPERS ──
+function getStudents() {
+  return JSON.parse(localStorage.getItem('mts_students') || '[]');
+}
+function getResults() {
+  return JSON.parse(localStorage.getItem('mts_results') || '[]');
+}
+function getFees() {
+  return JSON.parse(localStorage.getItem('mts_fees') || '[]');
+}
+function getNotices() {
+  return JSON.parse(localStorage.getItem('mts_notices') || '[]');
+}
+function getStaff() {
+  return JSON.parse(localStorage.getItem('mts_staff') || '[]');
+}
+function getAssignments() {
+  return JSON.parse(localStorage.getItem('mts_assignments') || '[]');
+}
+function getParentName() {
+  try { return localStorage.getItem('mts-user') || 'Parent'; } catch(e) { return 'Parent'; }
+}
+  // ── STATE ──
+let selectedChild = null;
+let childStudents = [];
+
+// ── RENDER PARENT DASHBOARD ──
+function renderParentDashboard() {
+  const students = getStudents();
+  const fees = getFees();
+  const notices = getNotices();
+  const results = getResults();
+  const assignments = getAssignments();
+  const parentName = getParentName();
+
+  // For demo, show all students (in real app, filter by parent ID)
+  childStudents = students;
+  
+  // Child switcher
+  const switcher = document.getElementById('childSwitcher');
+  if (switcher) {
+    if (students.length === 0) {
+      switcher.innerHTML = '<p style="color:var(--muted);">No children registered.</p>';
+    } else {
+      switcher.innerHTML = students.map((s, i) => `
+        <button class="child-chip ${i===0 ? 'active' : ''}" onclick="selectChild(${s.id})">
+          <div class="child-avatar">${s.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+          <div class="child-info">
+            <div class="child-name">${s.name}</div>
+            <div class="child-grade">Grade ${s.grade}</div>
+          </div>
+        </button>
+      `).join('');
+      
+      // Select first child by default
+      if (students.length > 0) {
+        selectedChild = students[0];
+        showChildData(selectedChild);
+      }
+    }
+  }
+
+  // Fees summary (all children)
+  const total = fees.reduce((sum, f) => sum + f.amount, 0);
+  const paid = fees.filter(f => f.status === 'Paid').reduce((sum, f) => sum + f.amount, 0);
+  const balance = total - paid;
+  document.getElementById('parentFeeBalance').innerText = 'K' + balance;
+  document.getElementById('parentFeeAmt').innerText = 'K' + paid + ' / K' + total;
+  document.getElementById('parentFeeSub').innerText = 'Paid this term · K' + balance + ' outstanding';
+  const pct = total > 0 ? Math.round((paid/total)*100) : 0;
+  document.getElementById('parentFeePct').innerText = pct + '%';
+  document.getElementById('feeRing').style.background = `conic-gradient(var(--green) 0% ${pct}%, var(--border) ${pct}% 100%)`;
+
+  // Notices
+  const container = document.getElementById('parentNoticesList');
+  if (notices.length === 0) {
+    container.innerHTML = '<div class="notice-item" style="text-align:center;color:var(--muted);">No notices</div>';
+  } else {
+    container.innerHTML = notices.slice(0, 3).map(n => `
+      <div class="notice-item">
+        <span class="notice-tag tag-${n.tag.toLowerCase()}">${n.tag}</span>
+        <div class="notice-title">${n.title}</div>
+        <div class="notice-date">Posted ${n.date}</div>
+      </div>
+    `).join('');
+  }
+
+  // Populate teacher dropdown for messages
+  populateTeacherSelect();
+  populatePaymentStudentSelect();
+}
+
+function selectChild(id) {
+  const students = getStudents();
+  const child = students.find(s => s.id === id);
+  if (child) {
+    selectedChild = child;
+    document.querySelectorAll('.child-chip').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.child-chip').forEach(el => {
+      if (el.textContent.includes(child.name)) el.classList.add('active');
+    });
+    showChildData(child);
+  }
+}
+
+function showChildData(child) {
+  if (!child) return;
+  
+  const results = getResults();
+  const fees = getFees();
+  const assignments = getAssignments();
+  
+  // Filter data for this child
+  const childResults = results.filter(r => r.student === child.name);
+  const childFees = fees.filter(f => f.student === child.name);
+  const childAssignments = assignments.filter(a => a.class === 'Grade ' + child.grade || a.student === child.name);
+  
+  // Performance
+  const container = document.getElementById('parentPerformance');
+  if (childResults.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);">No results available for this child.</p>';
+    document.getElementById('parentAvg').innerText = '—';
+    document.getElementById('avgTrend').innerText = '+0%';
+  } else {
+    let html = '';
+    let total = 0;
+    childResults.forEach(r => {
+      html += `<div class="perf-row">
+        <div class="perf-subject">${r.subject}</div>
+        <div class="perf-track"><div class="perf-fill" style="width:${r.score}%"></div></div>
+        <div class="perf-score">${r.score}%</div>
+      </div>`;
+      total += r.score;
+    });
+    const avg = Math.round(total / childResults.length);
+    html += `<p style="margin-top:10px;font-weight:700;">Overall Average: ${avg}%</p>`;
+    container.innerHTML = html;
+    document.getElementById('parentAvg').innerText = avg + '%';
+    document.getElementById('avgTrend').innerText = '+0%';
+  }
+
+  // Assignments
+  const assignContainer = document.getElementById('parentAssignments');
+  if (childAssignments.length === 0) {
+    assignContainer.innerHTML = '<p style="color:var(--muted);">No assignments for this child.</p>';
+    document.getElementById('assignStat').innerText = '0';
+    document.getElementById('assignTrend').innerText = '0 due';
+  } else {
+    const pending = childAssignments.filter(a => a.status !== 'Completed').length;
+    document.getElementById('assignStat').innerText = pending;
+    document.getElementById('assignTrend').innerText = pending + ' due';
+    assignContainer.innerHTML = childAssignments.slice(0, 3).map(a => `
+      <div class="assign-item">
+        <div><div class="assign-title">${a.title}</div><div class="assign-meta">${a.subject || 'General'} · Due: ${a.due || 'Soon'}</div></div>
+        <span class="assign-due ${a.status === 'Completed' ? 'due-far' : 'due-soon'}">${a.status === 'Completed' ? '✅ Done' : '⏳ Pending'}</span>
+      </div>
+    `).join('');
+  }
+
+  // Fees for this child
+  const totalFee = childFees.reduce((sum, f) => sum + f.amount, 0);
+  const paidFee = childFees.filter(f => f.status === 'Paid').reduce((sum, f) => sum + f.amount, 0);
+  const balance = totalFee - paidFee;
+  document.getElementById('parentFeeBalance').innerText = 'K' + balance;
+  
+  // Update fee ring for this child
+  const pct = totalFee > 0 ? Math.round((paidFee/totalFee)*100) : 0;
+  document.getElementById('parentFeePct').innerText = pct + '%';
+  document.getElementById('feeRing').style.background = `conic-gradient(var(--green) 0% ${pct}%, var(--border) ${pct}% 100%)`;
+  document.getElementById('parentFeeAmt').innerText = 'K' + paidFee + ' / K' + totalFee;
+  document.getElementById('parentFeeSub').innerText = 'Paid this term · K' + balance + ' outstanding';
+}
+
+// ── RESULTS SECTION ──
+function renderParentResults() {
+  const students = getStudents();
+  const results = getResults();
+  const container = document.getElementById('parentResultsList');
+  
+  if (students.length === 0 || results.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);">No results available.</p>';
+    return;
+  }
+  
+  let html = `<table><thead><tr><th>Student</th><th>Subject</th><th>Term</th><th>Score</th></tr></thead><tbody>`;
+  results.forEach(r => {
+    html += `<tr><td>${r.student}</td><td>${r.subject}</td><td>${r.term}</td><td><strong>${r.score}</strong></td></tr>`;
+  });
+  html += `</tbody></table>`;
+  container.innerHTML = html;
+}
+
+// ── ATTENDANCE SECTION ──
+function renderParentAttendance() {
+  const container = document.getElementById('parentAttendance');
+  if (!selectedChild) {
+    container.innerHTML = '<p style="color:var(--muted);">Select a child to view attendance.</p>';
+    return;
+  }
+  
+  // Generate random attendance data (simulated)
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  let html = `<div style="display:grid;gap:12px;">`;
+  days.forEach(day => {
+    const present = Math.random() > 0.15;
+    html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:8px;">
+      <span><strong>${day}</strong></span>
+      <span style="color:${present ? 'var(--green)' : 'var(--red)'};">${present ? '✅ Present' : '❌ Absent'}</span>
+    </div>`;
+  });
+  html += `<div style="margin-top:12px;padding:12px;background:var(--bg);border-radius:8px;text-align:center;">
+    <strong>Overall Attendance: ${Math.round((4/5)*100)}%</strong>
+  </div></div>`;
+  container.innerHTML = html;
+}
+
+// ── ASSIGNMENTS SECTION ──
+function renderParentAllAssignments() {
+  const assignments = getAssignments();
+  const container = document.getElementById('parentAllAssignments');
+  
+  if (assignments.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);">No assignments posted.</p>';
+    return;
+  }
+  
+  let html = `<table><thead><tr><th>Title</th><th>Subject</th><th>Class</th><th>Due</th><th>Status</th></tr></thead><tbody>`;
+  assignments.forEach(a => {
+    const status = a.status === 'Completed' ? '✅ Completed' : '⏳ Pending';
+    html += `<tr><td>${a.title}</td><td>${a.subject || 'General'}</td><td>${a.class || 'All'}</td><td>${a.due || 'Soon'}</td><td>${status}</td></tr>`;
+  });
+  html += `</tbody></table>`;
+  container.innerHTML = html;
+}
+
+// ── FEES SECTION ──
+function renderParentFeeDetails() {
+  const fees = getFees();
+  const container = document.getElementById('parentFeeDetails');
+  
+  if (fees.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);">No fee records.</p>';
+    return;
+  }
+  
+  let html = `<table><thead><tr><th>Student</th><th>Amount</th><th>Status</th></tr></thead><tbody>`;
+  fees.forEach(f => {
+    const statusClass = f.status === 'Paid' ? 'status-paid' : f.status === 'Partial' ? 'status-partial' : 'status-overdue';
+    html += `<tr><td>${f.student}</td><td>K${f.amount}</td><td><span class="status-pill ${statusClass}">${f.status}</span></td></tr>`;
+  });
+  html += `</tbody></table>`;
+  container.innerHTML = html;
+}
+
+// ── NOTICES SECTION ──
+function renderParentAllNotices() {
+  const notices = getNotices();
+  const container = document.getElementById('parentAllNotices');
+  
+  if (notices.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);">No notices posted.</p>';
+    return;
+  }
+  
+  container.innerHTML = notices.map(n => `
+    <div class="notice-item">
+      <span class="notice-tag tag-${n.tag.toLowerCase()}">${n.tag}</span>
+      <div class="notice-title">${n.title}</div>
+      <div class="notice-date">Posted ${n.date}</div>
+      ${n.content ? `<p style="margin-top:4px;font-size:0.8rem;color:var(--muted);">${n.content}</p>` : ''}
+    </div>
+  `).join('');
+}
+
+// ── MESSAGE TEACHER ──
+function populateTeacherSelect() {
+  const staff = getStaff();
+  const select = document.getElementById('msgTeacher');
+  select.innerHTML = '<option value="">— Select Teacher —</option>';
+  staff.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.name;
+    opt.textContent = s.name + ' (' + (s.department || s.role || 'Staff') + ')';
+    select.appendChild(opt);
+  });
+}
+
+function openMessageModal() {
+  populateTeacherSelect();
+  document.getElementById('msgSubject').value = '';
+  document.getElementById('msgContent').value = '';
+  document.getElementById('messageModal').style.display = 'flex';
+}
+
+function sendMessage() {
+  const teacher = document.getElementById('msgTeacher').value;
+  const subject = document.getElementById('msgSubject').value.trim();
+  const content = document.getElementById('msgContent').value.trim();
+
+  if (!teacher) { alert('Please select a teacher.'); return; }
+  if (!subject) { alert('Please enter a subject.'); return; }
+  if (!content) { alert('Please enter a message.'); return; }
+
+  // Save message
+  let messages = JSON.parse(localStorage.getItem('mts_messages') || '[]');
+  messages.push({
+    id: Date.now(),
+    from: getParentName(),
+    to: teacher,
+    subject: subject,
+    content: content,
+    date: new Date().toLocaleDateString(),
+    time: new Date().toLocaleTimeString(),
+    read: false
+  });
+  localStorage.setItem('mts_messages', JSON.stringify(messages));
+
+  closeModal('messageModal');
+  alert('✅ Message sent to ' + teacher + '!');
+}
+// ── PAYMENT ──
+function populatePaymentStudentSelect() {
+  const students = getStudents();
+  const select = document.getElementById('payStudent');
+  select.innerHTML = '<option value="">— Select Student —</option>';
+  students.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.name;
+    opt.textContent = s.name + ' (Grade ' + s.grade + ')';
+    select.appendChild(opt);
+  });
+}
+
+function openPaymentModal() {
+  populatePaymentStudentSelect();
+  document.getElementById('payAmount').value = '';
+  document.getElementById('payMethod').value = 'Cash';
+  document.getElementById('paymentModal').style.display = 'flex';
+}
+
+function processPayment() {
+  const student = document.getElementById('payStudent').value;
+  const amount = parseInt(document.getElementById('payAmount').value);
+  const method = document.getElementById('payMethod').value;
+
+  if (!student) { alert('Please select a student.'); return; }
+  if (!amount || amount <= 0) { alert('Please enter a valid amount.'); return; }
+
+  // Record payment
+  let fees = getFees();
+  const existing = fees.find(f => f.student === student);
+  if (existing) {
+    existing.amount = Math.max(0, existing.amount - amount);
+    existing.status = existing.amount === 0 ? 'Paid' : (existing.amount < 500 ? 'Partial' : 'Overdue');
+  } else {
+    fees.push({ student, amount: 0, status: 'Paid' });
+  }
+  localStorage.setItem('mts_fees', JSON.stringify(fees));
+
+  // Update student balance
+  const students = getStudents();
+  const s = students.find(st => st.name === student);
+  if (s) {
+    const studentFees = fees.filter(f => f.student === student);
+    s.balance = studentFees.reduce((sum, f) => sum + f.amount, 0);
+    localStorage.setItem('mts_students', JSON.stringify(students));
+  }
+
+  // Record transaction
+  let transactions = JSON.parse(localStorage.getItem('mts_transactions') || '[]');
+  transactions.push({
+    id: Date.now(),
+    student: student,
+    amount: amount,
+    method: method,
+    date: new Date().toLocaleDateString(),
+    time: new Date().toLocaleTimeString(),
+    status: 'Completed'
+  });
+  localStorage.setItem('mts_transactions', JSON.stringify(transactions));
+
+  closeModal('paymentModal');
+  alert('✅ Payment of K' + amount + ' recorded for ' + student);
+  renderParentDashboard();
+}
+
+// ── MODAL HELPERS ──
+function closeModal(modalId) {
+  document.getElementById(modalId).style.display = 'none';
+}
+
+// ── NAVIGATION ──
+function navigateTo(section) {
+  document.querySelectorAll('[id^="section-"]').forEach(el => el.style.display = 'none');
+  const target = document.getElementById('section-' + section);
+  if (target) target.style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item[data-section]').forEach(el => {
+    if (el.dataset.section === section) el.classList.add('active');
+  });
+  // Refresh content
+  if (section === 'results') renderParentResults();
+  if (section === 'attendance') renderParentAttendance();
+  if (section === 'assignments') renderParentAllAssignments();
+  if (section === 'fees') renderParentFeeDetails();
+  if (section === 'notices') renderParentAllNotices();
+}
+
+document.querySelectorAll('.nav-item[data-section]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    navigateTo(this.dataset.section);
+  });
+});
+
+  // ── LOGOUT ──
+function doLogout() {
+  try {
+    localStorage.removeItem('mts-role');
+    localStorage.removeItem('mts-user');
+  } catch(e) {}
+  window.location.href = 'index.html';
+}
+
+// ── INIT ──
+renderParentDashboard();
+
+// Close modals on overlay click
+document.getElementById('messageModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('messageModal');
+});
+document.getElementById('paymentModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('paymentModal');
+});
+</script>
+</body>
+</html>

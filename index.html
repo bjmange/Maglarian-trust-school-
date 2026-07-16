@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maglarian Trust School — Portal Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #1B3A2D;
+  --navy2:   #244D3C;
+  --green:   #2E7D52;
+  --green2:  #3A9E68;
+  --cream:   #F8F4EC;
+  --cream2:  #EDE8DC;
+  --gold:    #C9A84C;
+  --text:    #1A2A22;
+  --muted:   #6B7B72;
+  --card:    #FFFFFF;
+  --border:  #D8E4DC;
+  --shadow:  rgba(27,58,45,0.12);
+  --red:     #C0392B;
+  --bg:      #F0EDE4;
+}
+[data-theme="dark"] {
+  --navy:    #0D2218;
+  --navy2:   #152E20;
+  --green:   #2E7D52;
+  --green2:  #3A9E68;
+  --cream:   #1E2E26;
+  --cream2:  #253523;
+  --gold:    #C9A84C;
+  --text:    #E8F0EC;
+  --muted:   #8FA898;
+  --card:    #1A2A22;
+  --border:  #2A3E32;
+  --shadow:  rgba(0,0,0,0.35);
+  --red:     #E74C3C;
+  --bg:      #111E17;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.login-wrap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+.login-brand {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 50%, var(--green) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.login-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.school-logo-ring {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  position: relative;
+  backdrop-filter: blur(4px);
+}
+.school-logo-ring::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+.school-initials {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+.school-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.school-motto {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.55);
+  font-style: italic;
+  text-align: center;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+.brand-features {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 280px;
+}
+.brand-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.82rem;
+}
+.brand-feature-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.login-form-side {
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+.login-form-box {
+  width: 100%;
+  max-width: 380px;
+}
+.login-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.login-sub {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.role-tab {
+  padding: 9px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.role-tab.active {
+  border-color: var(--green);
+  background: rgba(46,125,82,0.08);
+  color: var(--green);
+}
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-input:focus { border-color: var(--green); background: var(--card); }
+.form-input-wrap { position: relative; }
+.form-input-wrap .eye-btn {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--muted); font-size: 1rem;
+}
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--green) 0%, var(--navy) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  margin-top: 4px;
+}
+.btn-primary:hover { opacity: 0.92; }
+.btn-primary:active { transform: scale(0.99); }
+.btn-secondary {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--green);
+  border: 1.5px solid var(--green);
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+.btn-secondary:hover { background: rgba(46,125,82,0.08); }
+.forgot-link {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--green);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.divider {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.demo-accounts {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+.demo-title { font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.demo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+.demo-row:last-child { border-bottom: none; }
+.demo-role { font-weight: 600; color: var(--text); }
+.demo-creds { color: var(--muted); font-family: monospace; }
+.demo-btn {
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 600;
+}
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.theme-btn {
+  position: fixed;
+  top: 16px; right: 16px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  z-index: 999;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+.modal-box {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+}
+.modal-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+  color: var(--navy);
+}
+.modal-box .modal-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.modal-box label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+.modal-box input, .modal-box select, .modal-box textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+}
+.modal-box input:focus, .modal-box select:focus, .modal-box textarea:focus {
+  border-color: var(--green);
+  outline: none;
+}
+.modal-box .radio-group {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+}
+.modal-box .radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 0;
+}
+.modal-box .radio-group input[type="radio"] {
+  width: auto;
+  accent-color: var(--green);
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  justify-content: flex-end;
+}
+.modal-actions button {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.modal-actions .btn-submit {
+  background: linear-gradient(135deg, var(--green) 0%, var(--navy) 100%);
+  color: #fff;
+}
+.modal-actions .btn-cancel {
+  background: var(--border);
+  color: var(--text);
+}
+.success-msg {
+  background: rgba(46,125,82,0.12);
+  color: var(--green);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 12px;
+}
+@media (max-width: 768px) {
+  .login-wrap { grid-template-columns: 1fr; }
+  .login-brand { padding: 32px 24px; min-height: auto; }
+  .brand-features { display: none; }
+  .login-form-side { padding: 32px 24px; }
+  .modal-box { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<button class="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+
+<div class="login-wrap">
+  <!-- BRAND SIDE -->
+  <div class="login-brand">
+    <div class="school-logo-ring">
+      <span class="school-initials">MTS</span>
+    </div>
+    <div class="school-name">Maglarian<br>Trust School</div>
+    <div class="school-motto">"Knowledge, Discipline and Excellence"</div>
+    <div class="brand-features">
+      <div class="brand-feature"><div class="brand-feature-icon">📚</div> Academic tracking & results</div>
+      <div class="brand-feature"><div class="brand-feature-icon">📋</div> Assignments & submissions</div>
+      <div class="brand-feature"><div class="brand-feature-icon">💰</div> Fees management & payments</div>
+      <div class="brand-feature"><div class="brand-feature-icon">📢</div> Notices & communication</div>
+      <div class="brand-feature"><div class="brand-feature-icon">🗓️</div> Timetable & school calendar</div>
+    </div>
+  </div>
+
+  <!-- FORM SIDE -->
+  <div class="login-form-side">
+    <div class="login-form-box">
+      <div class="login-title">Welcome Back</div>
+      <div class="login-sub">Sign in to your Maglarian Trust School account</div>
+
+      <!-- ROLE TABS -->
+      <div class="role-tabs">
+        <button class="role-tab active" onclick="setRole('student', this)">🎓 Student</button>
+        <button class="role-tab" onclick="setRole('parent', this)">👨‍👩‍👧 Parent</button>
+        <button class="role-tab" onclick="setRole('teacher', this)">👩‍🏫 Teacher</button>
+        <button class="role-tab" onclick="setRole('admin', this)">🛡️ Admin</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" id="loginIdLabel">Student Number</label>
+        <input type="text" class="form-input" id="loginId" placeholder="e.g. MTS/2024/001">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="form-input-wrap">
+          <input type="password" class="form-input" id="loginPass" placeholder="Enter your password" style="padding-right:40px">
+          <button class="eye-btn" onclick="togglePass()">👁️</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="doLogin()">Sign In →</button>
+      
+      <!-- APPLY BUTTON -->
+      <button class="btn-secondary" onclick="openApplicationModal()">📝 Apply Now</button>
+      
+      <div class="forgot-link" onclick="showReset()">Forgot password?</div>
+
+      <div class="divider">Demo accounts</div>
+      <div class="demo-accounts">
+        <div class="demo-title">QUICK DEMO ACCESS</div>
+        <div class="demo-row"><span class="demo-role">🎓 Student</span><span class="demo-creds">MTS/2024/001 / pass123</span><button class="demo-btn" onclick="quickLogin('student','MTS/2024/001','pass123')">Use</button></div>
+        <div class="demo-row"><span class="demo-role">👨‍👩‍👧 Parent</span><span class="demo-creds">PAR/001 / pass123</span><button class="demo-btn" onclick="quickLogin('parent','PAR/001','pass123')">Use</button></div>
+        <div class="demo-row"><span class="demo-role">👩‍🏫 Teacher</span><span class="demo-creds">TCH/001 / pass123</span><button class="demo-btn" onclick="quickLogin('teacher','TCH/001','pass123')">Use</button></div>
+        <div class="demo-row"><span class="demo-role">🛡️ Admin</span><span class="demo-creds">ADMIN / admin123</span><button class="demo-btn" onclick="quickLogin('admin','ADMIN','admin123')">Use</button></div>
+      </div>
+
+      <div class="login-footer">
+        Maglarian Trust School © 2026 · Zambia<br>
+        For technical support contact: <strong>ict@maglariantrust.edu.zm</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── APPLICATION MODAL ── -->
+<div class="modal-overlay" id="applicationModal">
+  <div class="modal-box">
+    <h3>📝 Student Application</h3>
+    <div class="modal-sub">Fill in the details below to apply for admission</div>
+
+    <!-- School Selection -->
+    <label>School</label>
+    <select id="appSchool">
+      <option value="Maglarian Trust School">🏫 Maglarian Trust School</option>
+      <!-- Future schools can be added here -->
+    </select>
+
+    <!-- Student Type -->
+    <label>Application Type</label>
+    <div class="radio-group">
+      <label><input type="radio" name="appType" value="New Student" checked> 🆕 New Student</label>
+      <label><input type="radio" name="appType" value="Transfer"> 🔄 Transfer</label>
+    </div>
+
+    <!-- Previous School (for Transfer) -->
+    <div id="prevSchoolGroup" style="display:none;">
+      <label>Previous School</label>
+      <input type="text" id="prevSchool" placeholder="e.g. Mukuba Secondary School">
+    </div>
+
+    <label>Student's Full Name</label>
+    <input type="text" id="appStudentName" placeholder="e.g. Chanda Mulenga">
+
+    <label>Date of Birth</label>
+    <input type="date" id="appDOB">
+
+    <label>Gender</label>
+    <select id="appGender">
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label>Grade Applying For</label>
+    <select id="appGrade">
+      <option value="8">Grade 8</option>
+      <option value="9">Grade 9</option>
+      <option value="10" selected>Grade 10</option>
+      <option value="11">Grade 11</option>
+      <option value="12">Grade 12</option>
+    </select>
+
+    <label>Parent/Guardian Name</label>
+    <input type="text" id="appParentName" placeholder="e.g. Mr. John Mulenga">
+
+    <label>Phone Number</label>
+    <input type="tel" id="appPhone" placeholder="e.g. 0977 123 456">
+
+    <label>Email</label>
+    <input type="email" id="appEmail" placeholder="e.g. parent@example.com">
+
+    <label>Address</label>
+    <input type="text" id="appAddress" placeholder="e.g. Lusaka, Zambia">
+
+    <div id="appSuccess" style="display:none;" class="success-msg">✅ Application submitted successfully!</div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeApplicationModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitApplication()">Submit Application</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── ROLE MANAGEMENT ──
+let currentRole = 'student';
+
+function setRole(role, btn) {
+  currentRole = role;
+  document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const labels = { student: 'Student Number', parent: 'Parent ID', teacher: 'Staff Number', admin: 'Username' };
+  const placeholders = { student: 'e.g. MTS/2024/001', parent: 'e.g. PAR/001', teacher: 'e.g. TCH/001', admin: 'e.g. ADMIN' };
+  document.getElementById('loginIdLabel').textContent = labels[role];
+  document.getElementById('loginId').placeholder = placeholders[role];
+}
+
+function togglePass() {
+  const f = document.getElementById('loginPass');
+  f.type = f.type === 'password' ? 'text' : 'password';
+}
+
+function quickLogin(role, id, pass) {
+  currentRole = role;
+  const roles = ['student','parent','teacher','admin'];
+  const roleIdx = roles.indexOf(role);
+  const tabs = document.querySelectorAll('.role-tab');
+  tabs.forEach(b => b.classList.remove('active'));
+  tabs[roleIdx].classList.add('active');
+  setRole(role, tabs[roleIdx]);
+  document.getElementById('loginId').value = id;
+  document.getElementById('loginPass').value = pass;
+}
+
+function doLogin() {
+  const id = document.getElementById('loginId').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!id || !pass) { alert('Please fill in both fields.'); return; }
+
+  // ── FIXED ROUTES (no "pages/" folder) ──
+  const routes = {
+    student: 'student.html',
+    parent:  'parent.html',
+    teacher: 'teacher.html',
+    admin:   'admin.html'
+  };
+
+  try {
+    localStorage.setItem('mts-role', currentRole);
+    localStorage.setItem('mts-user', id);
+  } catch (err) {
+    console.error('localStorage unavailable:', err);
+  }
+
+  window.location.href = routes[currentRole];
+  }
+
+function showReset() {
+  alert('Password reset link would be sent to your registered email/phone.\n\nFor demo: contact your school administrator.');
+}
+
+// ── THEME ──
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelector('.theme-btn').textContent = isDark ? '🌙' : '☀️';
+  try { localStorage.setItem('mts-theme', isDark ? 'light' : 'dark'); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem('mts-theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-btn').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+} catch(e) {}
+
+// ── APPLICATION MODAL ──
+function openApplicationModal() {
+  document.getElementById('applicationModal').style.display = 'flex';
+  document.getElementById('appSuccess').style.display = 'none';
+  // Reset form
+  document.querySelector('input[name="appType"][value="New Student"]').checked = true;
+  document.getElementById('prevSchoolGroup').style.display = 'none';
+  document.getElementById('prevSchool').value = '';
+  document.getElementById('appStudentName').value = '';
+  document.getElementById('appDOB').value = '';
+  document.getElementById('appGender').value = 'Male';
+  document.getElementById('appGrade').value = '10';
+  document.getElementById('appParentName').value = '';
+  document.getElementById('appPhone').value = '';
+  document.getElementById('appEmail').value = '';
+  document.getElementById('appAddress').value = '';
+  // Set school to the only option (already selected)
+}
+
+function closeApplicationModal() {
+  document.getElementById('applicationModal').style.display = 'none';
+}
+
+// Show/hide previous school field based on application type
+document.querySelectorAll('input[name="appType"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    const prevGroup = document.getElementById('prevSchoolGroup');
+    if (this.value === 'Transfer') {
+      prevGroup.style.display ='none';
+    }
+  });
+});
+
+function submitApplication() {
+  // Get all values
+  const school = document.getElementById('appSchool').value;
+  const appType = document.querySelector('input[name="appType"]:checked').value;
+  const studentName = document.getElementById('appStudentName').value.trim();
+  const dob = document.getElementById('appDOB').value;
+  const gender = document.getElementById('appGender').value;
+  const grade = document.getElementById('appGrade').value;
+  const parentName = document.getElementById('appParentName').value.trim();
+  const phone = document.getElementById('appPhone').value.trim();
+  const email = document.getElementById('appEmail').value.trim();
+  const address = document.getElementById('appAddress').value.trim();
+  const prevSchool = document.getElementById('prevSchool').value.trim();
+
+  // Validate
+  if (!studentName) { alert('Please enter student name.'); return; }
+  if (!dob) { alert('Please select date of birth.'); return; }
+  if (!parentName) { alert('Please enter parent/guardian name.'); return; }
+  if (!phone) { alert('Please enter phone number.'); return; }
+  if (!email) { alert('Please enter email.'); return; }
+
+  // Create application object
+  const application = {
+    id: Date.now(),
+    school: school,
+    type: appType,
+    studentName: studentName,
+    dob: dob,
+    gender: gender,
+    grade: grade,
+    parentName: parentName,
+    phone: phone,
+    email: email,
+    address: address,
+    prevSchool: prevSchool || 'N/A',
+    status: 'Pending',
+    appliedDate: new Date().toLocaleDateString(),
+    appliedTime: new Date().toLocaleTimeString()
+  };
+
+  // Save to localStorage
+  let applications = JSON.parse(localStorage.getItem('mts_applications') || '[]');
+  applications.push(application);
+  localStorage.setItem('mts_applications', JSON.stringify(applications));
+
+  // Show success message
+  document.getElementById('appSuccess').style.display = 'block';
+  
+  // Disable submit button temporarily
+  const submitBtn = document.querySelector('.modal-actions .btn-submit');
+  submitBtn.disabled = true;
+  submitBtn.textContent = '✅ Submitted!';
+  
+  // Auto-close after 3 seconds
+  setTimeout(() => {
+    closeApplicationModal();
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Application';
+  }, 3000);
+}
+
+// ── CLOSE MODAL ON OVERLAY CLICK ──
+document.getElementById('applicationModal').addEventListener('click', function(e) {
+  if (e.target === this) closeApplicationModal();
+});
+
+// ── KEYBOARD SHORTCUT: ESC to close modal ──
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeApplicationModal();
+});
+
+// ── RESTORE THEME ──
+try {
+  const saved = localStorage.getItem('mts-theme');
+  if (saved) {
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-btn').textContent = saved === 'dark' ? '☀️' : '🌙';
+  }
+} catch(e) {}
+</script>
+</body>
+</html>
